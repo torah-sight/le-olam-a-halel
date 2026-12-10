@@ -250,7 +250,6 @@ export const factsEn: IFactsContent = {
                             '474 (“da’at”, knowledge)',
                             '21 (“hoda’a”, thanks)',
                         ],
-                        'But 16590 has 32 divisors, so some matches with a word list are unavoidable.',
                     ],
                 },
             ],

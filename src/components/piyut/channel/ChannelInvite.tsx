@@ -36,7 +36,8 @@ function renderCard(labels: IDictionary['channel']): JSX.Element {
 }
 
 /**
- * Renders the caption above the heart: what the letters say and how they sound; nothing when absent.
+ * Renders the caption under the heart the way a line of the piyut is glossed: how the letters sound, then
+ * what they say; nothing when absent.
  *
  * @param caption - caption strings, or null
  */
@@ -46,13 +47,13 @@ function renderCaption(caption: IDictionary['channel']['heartCaption']): JSX.Ele
     }
     return (
         <p className="heart-caption">
-            <span className="heart-title">{caption.title}</span>
             <span className="heart-translit">{caption.translit}</span>
+            <span className="heart-title">{caption.title}</span>
         </p>
     );
 }
 
-/** The heart picture above the invitation to the Telegram channel with the music, at the bottom of the page. */
+/** The heart picture with its caption above the invitation to the Telegram channel, at the bottom of the page. */
 export class ChannelInvite extends ScopedAntiHookComponent {
     /** Renders the picture and the invitation. */
     public override render() {
@@ -60,7 +61,6 @@ export class ChannelInvite extends ScopedAntiHookComponent {
         const labels = DICTIONARIES[locale].channel;
         return (
             <section id="channel" className="channel-block">
-                {renderCaption(labels.heartCaption)}
                 <img
                     className="channel-heart"
                     src={fromSiteRoot(CHANNEL.heart)}
@@ -70,6 +70,7 @@ export class ChannelInvite extends ScopedAntiHookComponent {
                     loading="lazy"
                     decoding="async"
                 />
+                {renderCaption(labels.heartCaption)}
                 {renderCard(labels)}
             </section>
         );

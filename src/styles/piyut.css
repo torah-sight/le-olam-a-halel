@@ -208,7 +208,7 @@
   @apply text-center;
 }
 @utility layout-caption {
-  @apply flex flex-col items-center gap-0.5;
+  @apply flex flex-col items-center gap-2;
 }
 @utility layout-channel-block {
   @apply flex flex-col items-center gap-4;
@@ -523,7 +523,7 @@
     @apply layout-caption type-centered tone-neutral-plain;
   }
   .heart-title {
-    @apply type-section-title tone-neutral-plain;
+    @apply type-body tone-neutral-plain;
   }
   .heart-translit {
     @apply type-translit tone-neutral-subtle;
