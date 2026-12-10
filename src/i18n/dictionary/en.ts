@@ -26,7 +26,7 @@ export const en: IDictionary = {
         play: 'Play',
         pause: 'Pause',
         seek: 'Seek',
-        soon: 'The recording is coming soon',
+        soon: 'Recording soon',
     },
     text: {
         title: 'Text',
@@ -54,6 +54,11 @@ export const en: IDictionary = {
         title: 'The frame: a commandment',
         lead: 'Every letter of the commandment opens one word of the piyut. Where it says “lo tachmod” the piyut says “chemdati”; where it says “lo tit’ave”, “ta’avati”: desire is not quenched but turned toward Him.',
     },
+    echoes: {
+        title: 'Echoes of Tehillim',
+        lead: 'The language of the piyut stands close to the verses of Tehillim about the Torah: the same words in a new order.',
+        line: 'Line',
+    },
     facts: {
         title: 'What we found',
         lead: 'Everything was checked by counting the text.',
@@ -64,7 +69,7 @@ export const en: IDictionary = {
             weak: 'weaker',
             context: 'story',
         },
-        reliability: 'How reliable this is',
+        source: 'Source',
     },
     footer: 'Le-olam rachamav al kulam — forever His mercy is upon all.',
 };

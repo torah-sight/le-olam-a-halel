@@ -1,26 +1,27 @@
 import {AntiHookComponent} from '@react-carburetor/core';
 import type {JSX} from 'react';
-import {TriangleLetter} from '@/components/piyut/triangle/TriangleLetter';
+import {TriangleWord} from '@/components/piyut/triangle/TriangleWord';
+import type {ITriangleSegment} from '@/model/piyut/IPiyutModel';
 
 /**
- * Renders one cell.
+ * Renders one word segment.
  *
- * @param index - letter index
+ * @param segment - letters of one word in this row
  */
-function renderLetter(index: number): JSX.Element {
-    return <TriangleLetter key={index} index={index} />;
+function renderSegment(segment: ITriangleSegment): JSX.Element {
+    return <TriangleWord key={segment.letters[0]} word={segment.word} letters={segment.letters} />;
 }
 
 /** Props of {@link TriangleRow}. */
 export interface ITriangleRowProps {
-    /** Letter indices of the row, in reading order. */
-    readonly letters: readonly number[];
+    /** Word segments of the row, in reading order. */
+    readonly segments: readonly ITriangleSegment[];
 }
 
 /** One row of the triangle. */
 export class TriangleRow extends AntiHookComponent<ITriangleRowProps> {
     /** Renders the row. */
     public override render() {
-        return <div className="triangle-row">{this.props.letters.map(renderLetter)}</div>;
+        return <div className="triangle-row">{this.props.segments.map(renderSegment)}</div>;
     }
 }

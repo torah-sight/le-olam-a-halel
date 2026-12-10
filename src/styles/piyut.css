@@ -24,12 +24,6 @@
 @utility shape-measure {
   @apply mx-auto max-w-2xl;
 }
-@utility shape-player {
-  @apply mx-auto w-full max-w-xl p-4 rounded-2xl border sm:p-5;
-}
-@utility shape-play {
-  @apply size-14 rounded-full;
-}
 @utility shape-seek {
   @apply w-full h-1.5;
 }
@@ -40,13 +34,16 @@
   @apply px-1 rounded-md;
 }
 @utility shape-board {
-  @apply p-2 rounded-2xl border sm:p-6;
+  @apply p-2 rounded-2xl border sm:p-4;
 }
 @utility shape-fit {
   @apply mx-auto w-max;
 }
 @utility shape-cell {
-  @apply size-[calc((100vw_-_5.5rem)/30)] rounded-[2px] sm:size-[min(1.75rem,calc((100vw_-_12rem)/30))] sm:rounded-[3px];
+  @apply w-[1em] h-[1em];
+}
+@utility shape-frame {
+  @apply rounded-[3px] border;
 }
 @utility shape-letter-button {
   @apply px-[2px] rounded;
@@ -76,7 +73,7 @@
   @apply text-base font-semibold;
 }
 @utility type-time {
-  @apply text-xs tabular-nums;
+  @apply text-xs tabular-nums whitespace-nowrap;
 }
 @utility type-number {
   @apply text-xs font-semibold tabular-nums;
@@ -87,11 +84,14 @@
 @utility type-hebrew-verse {
   @apply font-hebrew text-2xl;
 }
+@utility type-hebrew-quote {
+  @apply font-hebrew text-xl;
+}
 @utility type-hebrew-big {
   @apply font-hebrew text-5xl;
 }
 @utility type-hebrew-cell {
-  @apply font-hebrew text-[calc((100vw_-_5.5rem)/38)] leading-none sm:text-[min(1.2rem,calc((100vw_-_12rem)/40))];
+  @apply font-hebrew text-[calc((100vw_-_6rem)/34)] leading-none sm:text-[min(1.2rem,calc((100vw_-_12rem)/34))];
 }
 @utility type-translit {
   @apply text-sm italic;
@@ -100,7 +100,13 @@
   @apply flex flex-col items-center gap-4;
 }
 @utility layout-player {
-  @apply flex items-center gap-5;
+  @apply order-last flex basis-full items-center gap-3 sm:order-none sm:flex-1 sm:basis-auto;
+}
+@utility shape-player {
+  @apply sm:max-w-md;
+}
+@utility layout-player-body {
+  @apply flex flex-1 items-center gap-3;
 }
 @utility layout-line {
   @apply grid grid-cols-[2rem_1fr] items-baseline gap-3;
@@ -118,10 +124,10 @@
   @apply overflow-x-auto;
 }
 @utility layout-triangle {
-  @apply flex flex-col items-center gap-px sm:gap-[2px];
+  @apply flex flex-col items-center gap-[2px];
 }
 @utility layout-triangle-row {
-  @apply flex justify-center gap-px sm:gap-[2px];
+  @apply flex justify-center gap-[2px];
 }
 @utility layout-grid {
   @apply grid gap-4 md:grid-cols-2;
@@ -131,6 +137,9 @@
 }
 @utility layout-fixed {
   @apply shrink-0;
+}
+@utility layout-clip {
+  @apply inline-flex overflow-hidden;
 }
 @utility layout-inline {
   @apply inline-flex;
@@ -168,16 +177,17 @@
     @apply type-lead tone-neutral-subtle;
   }
   .song-player {
-    @apply shape-player layout-player effect-raised tone-surface-raised;
+    @apply shape-player layout-player tone-neutral-plain;
   }
   .play-button {
-    @apply shape-play layout-center layout-fixed focus-ring motion-press behavior-clickable tone-accent-solid;
+    @apply shape-icon layout-center layout-fixed focus-ring motion-press behavior-clickable tone-accent-solid;
+
+    &[disabled] {
+      @apply tone-neutral-soft;
+    }
   }
   .player-body {
-    @apply layout-stack-tight layout-grow tone-neutral-plain;
-  }
-  .player-title {
-    @apply type-card-title tone-neutral-plain;
+    @apply layout-player-body tone-neutral-plain;
   }
   .player-seek {
     @apply shape-seek behavior-clickable tone-accent-plain;
@@ -248,6 +258,13 @@
   }
   .triangle-row {
     @apply layout-triangle-row tone-neutral-plain;
+  }
+  .triangle-word {
+    @apply shape-frame layout-clip tone-neutral-outline;
+
+    &[data-selected="true"] {
+      @apply tone-accent-outline;
+    }
   }
   .triangle-letter {
     @apply shape-cell type-hebrew-cell layout-center pattern-letter-button tone-neutral-plain;
@@ -352,6 +369,30 @@
   .verse-translation {
     @apply type-small tone-neutral-plain;
   }
+  .echo-grid {
+    @apply layout-grid tone-neutral-plain;
+  }
+  .echo-card {
+    @apply shape-panel layout-stack-tight tone-surface-raised;
+  }
+  .echo-label {
+    @apply type-kicker tone-neutral-subtle;
+  }
+  .echo-piyut {
+    @apply type-hebrew-verse tone-accent-plain;
+  }
+  .echo-verse {
+    @apply type-hebrew-quote tone-neutral-plain;
+  }
+  .echo-translation {
+    @apply type-small tone-neutral-subtle;
+  }
+  .echo-reference {
+    @apply type-caption tone-neutral-subtle;
+  }
+  .fact-source {
+    @apply type-caption tone-neutral-subtle;
+  }
   .fact-group {
     @apply layout-stack-tight tone-neutral-plain;
   }
@@ -389,15 +430,6 @@
     @apply type-card-title tone-neutral-plain;
   }
   .fact-text {
-    @apply type-small tone-neutral-subtle;
-  }
-  .reliability-note {
-    @apply shape-panel layout-stack-tight tone-surface-raised;
-  }
-  .reliability-title {
-    @apply type-card-title tone-neutral-plain;
-  }
-  .reliability-text {
     @apply type-small tone-neutral-subtle;
   }
 }

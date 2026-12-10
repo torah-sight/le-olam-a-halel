@@ -92,6 +92,15 @@ export interface IDictionary {
         /** Section lead. */
         readonly lead: string;
     };
+    /** The section on echoes of Tehillim. */
+    readonly echoes: {
+        /** Section heading. */
+        readonly title: string;
+        /** Section lead. */
+        readonly lead: string;
+        /** "Line" label before the line number. */
+        readonly line: string;
+    };
     /** The facts section. */
     readonly facts: {
         /** Section heading. */
@@ -100,8 +109,8 @@ export interface IDictionary {
         readonly lead: string;
         /** Badge per strength. */
         readonly strength: Readonly<Record<TFactStrength, string>>;
-        /** Heading of the reliability note. */
-        readonly reliability: string;
+        /** Label before a finding's source. */
+        readonly source: string;
     };
     /** Footer note. */
     readonly footer: string;

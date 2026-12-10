@@ -2,25 +2,28 @@ import {AntiHookComponent} from '@react-carburetor/core';
 import {SiteFooter} from '@/components/layout/SiteFooter';
 import {SiteHeader} from '@/components/layout/SiteHeader';
 import {CommandmentSection} from '@/components/piyut/commandment/CommandmentSection';
+import {EchoesSection} from '@/components/piyut/echoes/EchoesSection';
 import {FactsSection} from '@/components/piyut/facts/FactsSection';
 import {PiyutHero} from '@/components/piyut/hero/PiyutHero';
 import {SongPlayer} from '@/components/piyut/player/SongPlayer';
 import {PiyutTextSection} from '@/components/piyut/text/PiyutTextSection';
 import {TriangleSection} from '@/components/piyut/triangle/TriangleSection';
 
-/** Page layout: header, the piyut sections, footer. */
+/** Page layout: header with the song player, the piyut sections, footer. */
 export class App extends AntiHookComponent {
     /** Renders the page. */
     public override render() {
         return (
             <div className="page-shell">
-                <SiteHeader />
+                <SiteHeader>
+                    <SongPlayer />
+                </SiteHeader>
                 <main className="page-main">
                     <PiyutHero />
-                    <SongPlayer />
                     <PiyutTextSection />
                     <TriangleSection />
                     <CommandmentSection />
+                    <EchoesSection />
                     <FactsSection />
                 </main>
                 <SiteFooter />

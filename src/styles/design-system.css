@@ -75,6 +75,7 @@
   --color-dvarim-edge: var(--palette-rose-700);
   --color-surface-page: var(--palette-stone-950);
   --color-surface-raised: var(--palette-stone-925);
+  --color-surface-overlay: var(--palette-stone-950);
 }
 
 /* Roles (light theme) and type families. */
@@ -107,6 +108,7 @@
   --color-dvarim-edge: var(--palette-rose-300);
   --color-surface-page: var(--palette-white);
   --color-surface-raised: var(--palette-stone-50);
+  --color-surface-overlay: var(--palette-white);
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-hebrew: "Frank Ruhl Libre Variable", "Frank Ruhl Libre", "Times New Roman", serif;
 }
@@ -136,11 +138,17 @@
 @utility tone-accent-soft {
   @apply bg-accent-wash hover:bg-accent-wash-hover text-accent-ink focus-visible:outline-accent-edge;
 }
+@utility tone-accent-outline {
+  @apply border-accent-edge text-accent-ink focus-visible:outline-accent-edge;
+}
 @utility tone-accent-plain {
   @apply text-accent-ink accent-accent-ink focus-visible:outline-accent-edge;
 }
 @utility tone-surface-page {
   @apply bg-surface-page text-neutral-ink border-neutral-edge;
+}
+@utility tone-surface-overlay {
+  @apply bg-surface-overlay/75 text-neutral-ink border-neutral-edge;
 }
 @utility tone-surface-raised {
   @apply bg-surface-raised text-neutral-ink border-neutral-edge;
@@ -158,6 +166,9 @@
 }
 @utility shape-footer {
   @apply px-5 py-10 sm:px-8 border-t;
+}
+@utility behavior-anchor {
+  @apply scroll-mt-24;
 }
 @utility shape-chip {
   @apply h-9 px-3 rounded-full;
@@ -207,6 +218,12 @@
 @utility type-footer {
   @apply text-sm text-center;
 }
+@utility layout-wide-only {
+  @apply hidden sm:inline;
+}
+@utility layout-sticky {
+  @apply sticky top-0 z-30;
+}
 @utility layout-page {
   @apply flex flex-col;
 }
@@ -243,6 +260,9 @@
 @utility motion-press {
   @apply transition duration-150 active:scale-95;
 }
+@utility effect-glass {
+  @apply backdrop-blur-md backdrop-saturate-150;
+}
 @utility effect-raised {
   @apply shadow-sm;
 }
@@ -270,7 +290,7 @@
     @apply shape-screen layout-page tone-surface-page;
   }
   .site-header {
-    @apply shape-bar layout-bar tone-surface-page;
+    @apply shape-bar layout-bar layout-sticky effect-glass tone-surface-overlay;
   }
   .site-brand {
     @apply type-brand focus-ring tone-neutral-plain;
@@ -288,6 +308,9 @@
       @apply tone-neutral-soft;
     }
   }
+  .locale-code {
+    @apply layout-wide-only tone-neutral-plain;
+  }
   .locale-flag {
     @apply shape-flag tone-neutral-outline;
   }
@@ -301,7 +324,7 @@
     @apply shape-footer type-footer tone-surface-page;
   }
   .page-section {
-    @apply layout-stack tone-neutral-plain;
+    @apply layout-stack behavior-anchor tone-neutral-plain;
   }
   .section-header {
     @apply layout-stack-tight tone-neutral-plain;

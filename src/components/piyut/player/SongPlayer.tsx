@@ -10,14 +10,14 @@ import {playerToken} from '@/stores/player/playerToken';
 
 /** Play triangle. */
 const PLAY_ICON = (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
         <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
     </svg>
 );
 
 /** Pause bars. */
 const PAUSE_ICON = (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
         <rect x="6" y="5" width="4" height="14" rx="1.2" />
         <rect x="14" y="5" width="4" height="14" rx="1.2" />
     </svg>
@@ -27,8 +27,8 @@ const PAUSE_ICON = (
 const SONG_URL = SONG_FILE === null ? null : fromSiteRoot(SONG_FILE);
 
 /**
- * The song player: a round play button, a seek bar and the time. Until the recording is added
- * (see `SONG_FILE`) it shows "coming soon" with its controls disabled.
+ * The song player, compact enough for the header: a round play button, a seek bar and the time.
+ * Until the recording is added (see `SONG_FILE`) it shows "soon" with its controls disabled.
  */
 export class SongPlayer extends ScopedAntiHookComponent {
     /** The `<audio>` element, once mounted. */
@@ -122,7 +122,7 @@ export class SongPlayer extends ScopedAntiHookComponent {
     }
 
     /**
-     * Renders the title, seek bar and time.
+     * Renders the seek bar and time.
      *
      * @param labels - player strings
      * @param current - position, seconds
@@ -132,7 +132,6 @@ export class SongPlayer extends ScopedAntiHookComponent {
         const ready = SONG_URL !== null;
         return (
             <div className="player-body">
-                <p className="player-title">{labels.title}</p>
                 <input
                     type="range"
                     className="player-seek"

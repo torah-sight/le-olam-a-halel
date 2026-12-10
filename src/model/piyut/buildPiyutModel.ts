@@ -1,6 +1,7 @@
 import {letterClusters} from '@/model/hebrew/letterClusters';
 import {splitWords} from '@/model/hebrew/splitWords';
 import type {IPiyutLetter, IPiyutModel, IPiyutWord} from '@/model/piyut/IPiyutModel';
+import {rowSegments} from '@/model/piyut/rowSegments';
 import {SHMOT_LINE_COUNT} from '@/model/piyut/SHMOT_LINE_COUNT';
 import {triangleRows} from '@/model/piyut/triangleRows';
 
@@ -52,5 +53,7 @@ export function buildPiyutModel(hebrew: readonly string[]): IPiyutModel {
     hebrew.forEach((text, line) => {
         state.lines.push(splitWords(text).map((word) => addWord(state, line, word)));
     });
-    return {...state, rows: triangleRows(state.letters.length)};
+    const rows = triangleRows(state.letters.length);
+    const segments = rows.map((row) => rowSegments(row, state.letters));
+    return {...state, rows, segments};
 }

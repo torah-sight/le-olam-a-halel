@@ -28,7 +28,7 @@ export class LocaleLink extends ScopedAntiHookComponent<ILocaleLinkProps> {
                 aria-current={locale === current ? 'page' : undefined}
             >
                 <img className="locale-flag" src={fromSiteRoot(info.flag)} alt="" width={24} height={16} />
-                <span>{info.short}</span>
+                <span className="locale-code">{info.short}</span>
             </a>
         );
     }

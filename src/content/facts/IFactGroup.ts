@@ -3,7 +3,7 @@ export type TFactStrength = 'fact' | 'strong' | 'match' | 'weak' | 'context';
 
 /** One numbered finding. */
 export interface IFact {
-    /** Number in the list, 1–18. */
+    /** Number in the list. */
     readonly id: number;
     /** Short heading. */
     readonly title: string;
@@ -11,6 +11,8 @@ export interface IFact {
     readonly text: string;
     /** How firmly it stands. */
     readonly strength: TFactStrength;
+    /** Where a tradition or a verse says it, if anywhere. */
+    readonly source?: string;
 }
 
 /** Findings of one kind. */
@@ -25,6 +27,4 @@ export interface IFactGroup {
 export interface IFactsContent {
     /** Groups in display order. */
     readonly groups: readonly IFactGroup[];
-    /** Closing note on how reliable the findings are. */
-    readonly reliability: string;
 }

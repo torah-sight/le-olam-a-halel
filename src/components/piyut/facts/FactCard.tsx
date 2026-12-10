@@ -1,4 +1,5 @@
 import {ScopedAntiHookComponent} from '@react-carburetor/core';
+import {isolateHebrew} from '@/components/controls/isolateHebrew';
 import type {IFact} from '@/content/facts/IFactGroup';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {localeToken} from '@/stores/locale/localeToken';
@@ -23,8 +24,13 @@ export class FactCard extends ScopedAntiHookComponent<IFactCardProps> {
                         {DICTIONARIES[locale].facts.strength[fact.strength]}
                     </span>
                 </div>
-                <h4 className="fact-title">{fact.title}</h4>
-                <p className="fact-text">{fact.text}</p>
+                <h4 className="fact-title">{isolateHebrew(fact.title)}</h4>
+                <p className="fact-text">{isolateHebrew(fact.text)}</p>
+                {fact.source === undefined ? null : (
+                    <p className="fact-source">
+                        {DICTIONARIES[locale].facts.source}: {isolateHebrew(fact.source)}
+                    </p>
+                )}
             </article>
         );
     }

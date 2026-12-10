@@ -36,6 +36,14 @@ export interface IPiyutLetter {
     readonly part: TPiyutPart;
 }
 
+/** The letters of one word inside one triangle row; a word broken by a row end gives two segments. */
+export interface ITriangleSegment {
+    /** Word the letters belong to. */
+    readonly word: number;
+    /** Letter indices, in reading order. */
+    readonly letters: readonly number[];
+}
+
 /** The piyut split into lines, words, letters and triangle rows. */
 export interface IPiyutModel {
     /** Word indices per line. */
@@ -46,4 +54,6 @@ export interface IPiyutModel {
     readonly letters: readonly IPiyutLetter[];
     /** Letter indices per triangle row: row r holds r + 1 letters. */
     readonly rows: readonly (readonly number[])[];
+    /** The same rows, grouped into word segments. */
+    readonly segments: readonly (readonly ITriangleSegment[])[];
 }
