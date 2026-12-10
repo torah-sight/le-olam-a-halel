@@ -1,3 +1,5 @@
+import type {TFactStrength} from '@/content/facts/IFactGroup';
+
 /** Every interface string of the page; each locale must provide all of them. */
 export interface IDictionary {
     /** Document head. */
@@ -18,12 +20,88 @@ export interface IDictionary {
         /** Label when the dark theme is on. */
         readonly toLight: string;
     };
-    /** Main section. */
+    /** Opening block. */
     readonly hero: {
-        /** Page heading. */
+        /** Small word above the title: the genre. */
+        readonly kicker: string;
+        /** Name of the piyut in the page language. */
         readonly title: string;
-        /** Lead paragraph. */
+        /** Meaning of the opening words. */
+        readonly subtitle: string;
+        /** Introduction, one paragraph per entry. */
+        readonly intro: readonly string[];
+    };
+    /** Song player. */
+    readonly player: {
+        /** Player heading. */
+        readonly title: string;
+        /** Play button label. */
+        readonly play: string;
+        /** Pause button label. */
+        readonly pause: string;
+        /** Seek slider label. */
+        readonly seek: string;
+        /** Shown while there is no recording yet. */
+        readonly soon: string;
+    };
+    /** The text section. */
+    readonly text: {
+        /** Section heading. */
+        readonly title: string;
+        /** Section lead. */
         readonly lead: string;
+        /** Label of the part built on Shemot. */
+        readonly partShmot: string;
+        /** Label of the part built on Devarim. */
+        readonly partDvarim: string;
+    };
+    /** The triangle section. */
+    readonly triangle: {
+        /** Section heading. */
+        readonly title: string;
+        /** Section lead. */
+        readonly lead: string;
+        /** Accessible name of the option group. */
+        readonly options: string;
+        /** Acrostic switch. */
+        readonly acrostic: string;
+        /** Part colours switch. */
+        readonly parts: string;
+        /** Nikud switch. */
+        readonly nikud: string;
+        /** Apex down switch. */
+        readonly flipped: string;
+        /** Hint while nothing is picked. */
+        readonly hint: string;
+    };
+    /** The picked-word panel. */
+    readonly details: {
+        /** "Line" label before the line number. */
+        readonly line: string;
+        /** "Word" label before the word number. */
+        readonly word: string;
+        /** Text before the commandment letter the word carries. */
+        readonly carries: string;
+        /** Button that drops the pick. */
+        readonly clear: string;
+    };
+    /** The commandment section. */
+    readonly commandment: {
+        /** Section heading. */
+        readonly title: string;
+        /** Section lead. */
+        readonly lead: string;
+    };
+    /** The facts section. */
+    readonly facts: {
+        /** Section heading. */
+        readonly title: string;
+        /** Section lead. */
+        readonly lead: string;
+        /** Badge per strength. */
+        readonly strength: Readonly<Record<TFactStrength, string>>;
+        /** Heading of the reliability note. */
+        readonly reliability: string;
     };
     /** Footer note. */
     readonly footer: string;

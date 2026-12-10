@@ -2,50 +2,47 @@
 ## Structure
 
 ```text
-src/app          page tree and per-render store scope
-src/components   class components (ScopedAntiHookComponent)
+src/content      the piyut (verbatim), glosses, commandment verses, findings, song file
+src/model        words, letters, triangle rows, acrostic links (checked at build time)
+src/components   layout (shared) and piyut sections; class components only
+src/stores       theme, locale, reader's view, player
+src/styles       design-system.css (shared) and piyut.css
 src/i18n         locales, slugs, flags, typed dictionaries
-src/stores       theme and locale stores
-src/styles       Tailwind entry and functional classes
-src/entry        browser (hydrate) and Node (prerender) entries
-src/routing      base path helpers (BASE_PATH)
-public/flags     US, Russia and Israel flags
+src/routing      relative URLs (disk, sub-path, domain)
 root-docs        polydoc sources of this README
-.github          CI and GitHub Pages deploy
 ```
 
+The song: put the file into `public/audio/` and set its path in `src/content/song/SONG_FILE.ts`.
 Edit `root-docs/README`, then run `pnpm docs`; never edit the generated `README*.md` by hand.
 >>>>> lang=ru
 ## Структура
 
 ```text
-src/app          дерево страницы и scope сторов на каждый рендер
-src/components   классовые компоненты (ScopedAntiHookComponent)
+src/content      пиют (дословно), транслит и переводы, стихи заповеди, находки, файл песни
+src/model        слова, буквы, ряды треугольника, связи акростиха (проверяются при сборке)
+src/components   layout (общее) и разделы пиюта; только классовые компоненты
+src/stores       тема, язык, вид для читателя, плеер
+src/styles       design-system.css (общее) и piyut.css
 src/i18n         языки, слаги, флаги, типизированные словари
-src/stores       сторы темы и языка
-src/styles       вход Tailwind и функциональные классы
-src/entry        входы для браузера (hydrate) и Node (пререндер)
-src/routing      работа с базовым путём (BASE_PATH)
-public/flags     флаги США, России и Израиля
+src/routing      относительные адреса (диск, подпуть, домен)
 root-docs        исходники этого README для polydoc
-.github          CI и деплой на GitHub Pages
 ```
 
+Песня: положите файл в `public/audio/` и укажите путь в `src/content/song/SONG_FILE.ts`.
 Правьте `root-docs/README` и запускайте `pnpm docs`; сгенерированные `README*.md` вручную не правятся.
 >>>>> lang=he
 ## מבנה
 
 ```text
-src/app          עץ הדף ו-scope של המאגרים לכל רינדור
-src/components   רכיבי מחלקה (ScopedAntiHookComponent)
+src/content      הפיוט (מילה במילה), תעתיק ותרגומים, פסוקי הדיבר, ממצאים, קובץ השיר
+src/model        מילים, אותיות, שורות המשולש, קישורי האקרוסטיכון (נבדקים בבנייה)
+src/components   layout (משותף) ומקטעי הפיוט; רכיבי מחלקה בלבד
+src/stores       ערכת נושא, שפה, תצוגת הקורא, נגן
+src/styles       design-system.css (משותף) ו-piyut.css
 src/i18n         שפות, slugs, דגלים, מילונים מוקלדים
-src/stores       מאגרי ערכת נושא ושפה
-src/styles       כניסת Tailwind ומחלקות פונקציונליות
-src/entry        כניסות לדפדפן (hydrate) ול-Node (רינדור מוקדם)
-src/routing      כלים לנתיב הבסיס (BASE_PATH)
-public/flags     דגלי ארה"ב, רוסיה וישראל
+src/routing      כתובות יחסיות (דיסק, תת-נתיב, דומיין)
 root-docs        מקורות polydoc של README זה
-.github          CI ופריסה ל-GitHub Pages
 ```
 
+השיר: שימו את הקובץ ב-`public/audio/` וציינו את הנתיב ב-`src/content/song/SONG_FILE.ts`.
 ערכו את `root-docs/README` והריצו `pnpm docs`; אין לערוך ידנית את קובצי `README*.md` שנוצרו.

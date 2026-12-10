@@ -11,7 +11,7 @@ import type {TLocale} from '@/i18n/locale/TLocale';
 export interface IRenderedPage {
     /** Language slug. */
     readonly locale: TLocale;
-    /** URL path, e.g. `/ru/`. */
+    /** Relative URL of the page from any language page, e.g. `../ru/`. */
     readonly path: string;
     /** Text direction. */
     readonly dir: 'ltr' | 'rtl';

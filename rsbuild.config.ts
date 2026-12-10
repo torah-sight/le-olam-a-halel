@@ -2,19 +2,10 @@ import {defineConfig} from '@rsbuild/core';
 import {pluginReact} from '@rsbuild/plugin-react';
 
 /**
- * Normalizes the BASE_PATH env to "/" or "/<path>/".
- *
- * @param value - raw BASE_PATH, e.g. "/carb-starter" from GitHub Pages
- */
-function normalizeBase(value: string | undefined): string {
-    const trimmed = (value ?? '').replace(/^\/+|\/+$/gu, '');
-    return trimmed === '' ? '/' : `/${trimmed}/`;
-}
-
-/**
  * Two builds: a browser bundle with the HTML template, and a Node bundle
  * that `scripts/prerender.mjs` uses to render /en/, /ru/ and /he/.
- * BASE_PATH sets the site prefix (GitHub project pages: "/<repo>/").
+ * Every URL is relative, so the same build works from disk (file://),
+ * from a domain root and from a sub-path such as GitHub project pages.
  */
 export default defineConfig({
     plugins: [pluginReact()],
@@ -22,7 +13,6 @@ export default defineConfig({
         template: './src/document/template.html',
     },
     server: {
-        base: normalizeBase(process.env['BASE_PATH']),
         historyApiFallback: true,
     },
     environments: {
@@ -33,6 +23,7 @@ export default defineConfig({
             output: {
                 target: 'web',
                 distPath: {root: 'dist/site'},
+                assetPrefix: 'auto',
             },
         },
         node: {

@@ -3,7 +3,7 @@
 # In a repository created from the template it is off by default. To turn it on:
 #   1. Settings → Pages → Build and deployment → Source: "GitHub Actions".
 #   2. Settings → Secrets and variables → Actions → Variables: DEPLOY_PAGES = true.
-# The base path (/<repo>/ or / for a custom domain) comes from the Pages settings.
+# All site URLs are relative, so /<repo>/ and a custom domain need no extra settings.
 name: Deploy to GitHub Pages
 
 on:
@@ -36,13 +36,10 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - id: pages
-        uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@v6
 
       - name: Build and prerender every language
         run: pnpm build
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Verify prerendered pages
         run: pnpm verify

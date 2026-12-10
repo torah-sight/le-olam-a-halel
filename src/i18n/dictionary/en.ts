@@ -3,18 +3,68 @@ import type {IDictionary} from '@/i18n/dictionary/IDictionary';
 /** English (US) strings. */
 export const en: IDictionary = {
     meta: {
-        title: 'Carb Starter',
-        description: 'A starter for static sites in English, Russian and Hebrew.',
+        title: 'Le-Olam Ahalel — a piyut',
+        description: 'The piyut “Le-Olam Ahalel”: text, an acrostic of “You shall not covet”, a triangle of 465 letters.',
     },
-    siteName: 'Carb Starter',
+    siteName: 'Le-Olam Ahalel',
     languageNav: 'Language',
     theme: {
         toDark: 'Switch to dark theme',
         toLight: 'Switch to light theme',
     },
     hero: {
-        title: 'Carb Starter',
-        lead: 'A starter for static sites in three languages, with light and dark themes.',
+        kicker: 'Piyut',
+        title: 'Le-Olam Ahalel',
+        subtitle: 'Forever I will praise',
+        intro: [
+            'Thanks to the Almighty for mercy and generosity, for forgiveness and love, for the Torah. And simple joy that He is.',
+            'The text has a hidden frame: the first letters of all its words spell the last of the Ten Commandments, “You shall not covet” — twice, as it is written in Shemot and as Moshe repeated it in Devarim.',
+        ],
     },
-    footer: 'Built with React, React Carburetor and Tailwind CSS.',
+    player: {
+        title: 'The song',
+        play: 'Play',
+        pause: 'Pause',
+        seek: 'Seek',
+        soon: 'The recording is coming soon',
+    },
+    text: {
+        title: 'Text',
+        lead: 'Tap a word to see it in the triangle and in the commandment.',
+        partShmot: 'Part one · on Shemot 20:14',
+        partDvarim: 'Part two · on Devarim 5:18',
+    },
+    triangle: {
+        title: 'The triangle',
+        lead: '465 letters is a triangular number: thirty rows, from one letter to thirty, with nothing left over.',
+        options: 'Triangle view',
+        acrostic: 'Acrostic',
+        parts: 'Two parts',
+        nikud: 'Nikud',
+        flipped: 'Apex down',
+        hint: 'Tap any letter to see its word and line.',
+    },
+    details: {
+        line: 'Line',
+        word: 'word',
+        carries: 'carries the commandment letter',
+        clear: 'Clear selection',
+    },
+    commandment: {
+        title: 'The frame: a commandment',
+        lead: 'Every letter of the commandment opens one word of the piyut. Where it says “lo tachmod” the piyut says “chemdati”; where it says “lo tit’ave”, “ta’avati”: desire is not quenched but turned toward Him.',
+    },
+    facts: {
+        title: 'What we found',
+        lead: 'Everything was checked by counting the text.',
+        strength: {
+            fact: 'fact',
+            strong: 'strong match',
+            match: 'match',
+            weak: 'weaker',
+            context: 'story',
+        },
+        reliability: 'How reliable this is',
+    },
+    footer: 'Le-olam rachamav al kulam — forever His mercy is upon all.',
 };

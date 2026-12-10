@@ -10,8 +10,8 @@ It never runs in the template repository itself; in a repository created from it
 1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. Settings → Secrets and variables → Actions → Variables: `DEPLOY_PAGES` = `true`.
 
-The base path comes from the Pages settings: `/<repo>/` for a project site, `/` for a custom domain.
-Locally: `BASE_PATH=<repo> pnpm build`.
+All site URLs are relative: the same `dist/site` works on a domain root, under `/<repo>/`
+and when opened straight from disk (`dist/site/index.html`).
 
 >>>>> lang=ru
 ## CI и деплой
@@ -25,8 +25,8 @@ typecheck, lint, `docs:check`, build и `verify`.
 1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. Settings → Secrets and variables → Actions → Variables: `DEPLOY_PAGES` = `true`.
 
-Базовый путь берётся из настроек Pages: `/<repo>/` для сайта проекта, `/` для своего домена.
-Локально: `BASE_PATH=<repo> pnpm build`.
+Все адреса на сайте относительные: один и тот же `dist/site` работает в корне домена, под `/<repo>/`
+и при открытии прямо с диска (`dist/site/index.html`).
 
 >>>>> lang=he
 ## CI ופריסה
@@ -40,6 +40,6 @@ typecheck, lint, `docs:check`, build ו-`verify`.
 1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. Settings → Secrets and variables → Actions → Variables: `DEPLOY_PAGES` = `true`.
 
-נתיב הבסיס נלקח מהגדרות Pages: `/<repo>/` לאתר פרויקט, `/` לדומיין משלכם.
-מקומית: `BASE_PATH=<repo> pnpm build`.
+כל הכתובות באתר יחסיות: אותו `dist/site` עובד בשורש דומיין, תחת `/<repo>/`
+וגם כשפותחים אותו ישירות מהדיסק (`dist/site/index.html`).
 

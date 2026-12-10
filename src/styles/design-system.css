@@ -1,0 +1,325 @@
+/*
+ * Design system: light minimalism. Functional classes (React Carburetor methodology).
+ *   Palette → Role → Tone                   (colour)
+ *   Brick → Trait → Pattern → Function       (components)
+ * Markup carries only Functions. Themes override Roles only. Shared with the carb-starter template.
+ */
+
+/* Palette: warm greys (stone), one accent (gold), two quiet tints for content parts (sky, rose). */
+:root {
+  --palette-white: #ffffff;
+  --palette-stone-50: #fafaf9;
+  --palette-stone-100: #f5f5f4;
+  --palette-stone-200: #e7e5e4;
+  --palette-stone-300: #d6d3d1;
+  --palette-stone-400: #a8a29e;
+  --palette-stone-500: #78716c;
+  --palette-stone-700: #44403c;
+  --palette-stone-800: #292524;
+  --palette-stone-900: #1c1917;
+  --palette-stone-925: #151311;
+  --palette-stone-950: #0c0a09;
+  --palette-gold-50: #fbf6e9;
+  --palette-gold-100: #f6ebcd;
+  --palette-gold-300: #e6c56f;
+  --palette-gold-400: #d4a537;
+  --palette-gold-500: #b8862b;
+  --palette-gold-600: #9a6d1f;
+  --palette-gold-700: #7d5716;
+  --palette-gold-900: #3a2a0c;
+  --palette-gold-950: #251b08;
+  --palette-sky-50: #eff6f9;
+  --palette-sky-100: #dcebf2;
+  --palette-sky-300: #8fbfd6;
+  --palette-sky-400: #6aa6c2;
+  --palette-sky-700: #2b6684;
+  --palette-sky-800: #1f4d65;
+  --palette-sky-900: #163a4c;
+  --palette-sky-950: #0d2431;
+  --palette-rose-50: #faf2f4;
+  --palette-rose-100: #f3e0e6;
+  --palette-rose-300: #e0a3b6;
+  --palette-rose-400: #cc8199;
+  --palette-rose-700: #8b3a55;
+  --palette-rose-800: #6c2c42;
+  --palette-rose-900: #4f2131;
+  --palette-rose-950: #30131d;
+}
+
+/* Dark theme: night ink, the same gold. */
+[data-theme="dark"] {
+  --color-neutral-fill: var(--palette-stone-100);
+  --color-neutral-fill-hover: var(--palette-stone-300);
+  --color-neutral-on-fill: var(--palette-stone-900);
+  --color-neutral-wash: var(--palette-stone-800);
+  --color-neutral-wash-hover: var(--palette-stone-700);
+  --color-neutral-ink: var(--palette-stone-100);
+  --color-neutral-ink-subtle: var(--palette-stone-400);
+  --color-neutral-edge: var(--palette-stone-800);
+  --color-accent-fill: var(--palette-gold-400);
+  --color-accent-fill-hover: var(--palette-gold-300);
+  --color-accent-on-fill: var(--palette-stone-950);
+  --color-accent-wash: var(--palette-gold-950);
+  --color-accent-wash-hover: var(--palette-gold-900);
+  --color-accent-ink: var(--palette-gold-300);
+  --color-accent-edge: var(--palette-gold-600);
+  --color-shmot-wash: var(--palette-sky-950);
+  --color-shmot-wash-hover: var(--palette-sky-900);
+  --color-shmot-ink: var(--palette-sky-300);
+  --color-shmot-ink-subtle: var(--palette-sky-800);
+  --color-shmot-edge: var(--palette-sky-700);
+  --color-dvarim-wash: var(--palette-rose-950);
+  --color-dvarim-wash-hover: var(--palette-rose-900);
+  --color-dvarim-ink: var(--palette-rose-300);
+  --color-dvarim-ink-subtle: var(--palette-rose-800);
+  --color-dvarim-edge: var(--palette-rose-700);
+  --color-surface-page: var(--palette-stone-950);
+  --color-surface-raised: var(--palette-stone-925);
+}
+
+/* Roles (light theme) and type families. */
+@theme {
+  --color-*: initial;
+  --color-neutral-fill: var(--palette-stone-900);
+  --color-neutral-fill-hover: var(--palette-stone-700);
+  --color-neutral-on-fill: var(--palette-white);
+  --color-neutral-wash: var(--palette-stone-100);
+  --color-neutral-wash-hover: var(--palette-stone-200);
+  --color-neutral-ink: var(--palette-stone-900);
+  --color-neutral-ink-subtle: var(--palette-stone-500);
+  --color-neutral-edge: var(--palette-stone-200);
+  --color-accent-fill: var(--palette-gold-500);
+  --color-accent-fill-hover: var(--palette-gold-600);
+  --color-accent-on-fill: var(--palette-white);
+  --color-accent-wash: var(--palette-gold-50);
+  --color-accent-wash-hover: var(--palette-gold-100);
+  --color-accent-ink: var(--palette-gold-700);
+  --color-accent-edge: var(--palette-gold-300);
+  --color-shmot-wash: var(--palette-sky-50);
+  --color-shmot-wash-hover: var(--palette-sky-100);
+  --color-shmot-ink: var(--palette-sky-700);
+  --color-shmot-ink-subtle: var(--palette-sky-400);
+  --color-shmot-edge: var(--palette-sky-300);
+  --color-dvarim-wash: var(--palette-rose-50);
+  --color-dvarim-wash-hover: var(--palette-rose-100);
+  --color-dvarim-ink: var(--palette-rose-700);
+  --color-dvarim-ink-subtle: var(--palette-rose-400);
+  --color-dvarim-edge: var(--palette-rose-300);
+  --color-surface-page: var(--palette-white);
+  --color-surface-raised: var(--palette-stone-50);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-hebrew: "Frank Ruhl Libre Variable", "Frank Ruhl Libre", "Times New Roman", serif;
+}
+
+/* Tones. */
+@utility tone-neutral-solid {
+  @apply bg-neutral-fill hover:bg-neutral-fill-hover text-neutral-on-fill focus-visible:outline-neutral-edge;
+}
+@utility tone-neutral-soft {
+  @apply bg-neutral-wash hover:bg-neutral-wash-hover text-neutral-ink focus-visible:outline-neutral-edge;
+}
+@utility tone-neutral-ghost {
+  @apply text-neutral-ink hover:bg-neutral-wash focus-visible:outline-neutral-edge;
+}
+@utility tone-neutral-outline {
+  @apply border-neutral-edge text-neutral-ink focus-visible:outline-neutral-edge;
+}
+@utility tone-neutral-plain {
+  @apply text-neutral-ink focus-visible:outline-neutral-edge;
+}
+@utility tone-neutral-subtle {
+  @apply text-neutral-ink-subtle focus-visible:outline-neutral-edge;
+}
+@utility tone-accent-solid {
+  @apply bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill focus-visible:outline-accent-edge;
+}
+@utility tone-accent-soft {
+  @apply bg-accent-wash hover:bg-accent-wash-hover text-accent-ink focus-visible:outline-accent-edge;
+}
+@utility tone-accent-plain {
+  @apply text-accent-ink accent-accent-ink focus-visible:outline-accent-edge;
+}
+@utility tone-surface-page {
+  @apply bg-surface-page text-neutral-ink border-neutral-edge;
+}
+@utility tone-surface-raised {
+  @apply bg-surface-raised text-neutral-ink border-neutral-edge;
+}
+
+/* Traits: one kind of property each, no colour. */
+@utility shape-screen {
+  @apply min-h-screen;
+}
+@utility shape-bar {
+  @apply px-5 py-3 sm:px-8 border-b;
+}
+@utility shape-main {
+  @apply mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20;
+}
+@utility shape-footer {
+  @apply px-5 py-10 sm:px-8 border-t;
+}
+@utility shape-chip {
+  @apply h-9 px-3 rounded-full;
+}
+@utility shape-toggle {
+  @apply h-9 px-4 rounded-full border;
+}
+@utility shape-icon {
+  @apply size-9 rounded-full;
+}
+@utility shape-flag {
+  @apply w-5 h-3.5 rounded-[3px] border;
+}
+@utility shape-card {
+  @apply p-6 rounded-2xl border sm:p-8;
+}
+@utility shape-panel {
+  @apply p-5 rounded-xl border;
+}
+@utility type-brand {
+  @apply text-base font-semibold tracking-tight no-underline;
+}
+@utility type-chip {
+  @apply text-sm font-medium no-underline;
+}
+@utility type-icon {
+  @apply text-base;
+}
+@utility type-kicker {
+  @apply text-xs font-semibold uppercase tracking-[0.2em];
+}
+@utility type-section-title {
+  @apply text-3xl font-semibold tracking-tight;
+}
+@utility type-lead {
+  @apply text-lg;
+}
+@utility type-body {
+  @apply text-base;
+}
+@utility type-small {
+  @apply text-sm;
+}
+@utility type-caption {
+  @apply text-xs;
+}
+@utility type-footer {
+  @apply text-sm text-center;
+}
+@utility layout-page {
+  @apply flex flex-col;
+}
+@utility layout-bar {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+@utility layout-row {
+  @apply flex items-center gap-1;
+}
+@utility layout-wrap {
+  @apply flex flex-wrap items-center gap-2;
+}
+@utility layout-stack {
+  @apply flex flex-col gap-6;
+}
+@utility layout-stack-tight {
+  @apply flex flex-col gap-2;
+}
+@utility layout-sections {
+  @apply flex flex-col gap-24 sm:gap-32;
+}
+@utility layout-center {
+  @apply inline-flex items-center justify-center gap-2;
+}
+@utility layout-grow {
+  @apply flex-1;
+}
+@utility focus-ring {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2;
+}
+@utility motion-colors {
+  @apply transition-colors duration-200;
+}
+@utility motion-press {
+  @apply transition duration-150 active:scale-95;
+}
+@utility effect-raised {
+  @apply shadow-sm;
+}
+@utility behavior-clickable {
+  @apply cursor-pointer select-none;
+}
+
+/* Patterns. */
+@utility pattern-chip {
+  @apply shape-chip type-chip layout-center focus-ring motion-colors behavior-clickable;
+}
+@utility pattern-toggle {
+  @apply shape-toggle type-chip layout-center focus-ring motion-colors behavior-clickable;
+}
+@utility pattern-icon-button {
+  @apply shape-icon type-icon layout-center focus-ring motion-press behavior-clickable;
+}
+@utility pattern-card {
+  @apply shape-card layout-stack effect-raised;
+}
+
+/* Functions shared by every page. */
+@layer components {
+  .page-shell {
+    @apply shape-screen layout-page tone-surface-page;
+  }
+  .site-header {
+    @apply shape-bar layout-bar tone-surface-page;
+  }
+  .site-brand {
+    @apply type-brand focus-ring tone-neutral-plain;
+  }
+  .header-controls {
+    @apply layout-row tone-neutral-plain;
+  }
+  .locale-nav {
+    @apply layout-row tone-neutral-plain;
+  }
+  .locale-link {
+    @apply pattern-chip tone-neutral-ghost;
+
+    &[aria-current="page"] {
+      @apply tone-neutral-soft;
+    }
+  }
+  .locale-flag {
+    @apply shape-flag tone-neutral-outline;
+  }
+  .theme-toggle {
+    @apply pattern-icon-button tone-neutral-ghost;
+  }
+  .page-main {
+    @apply shape-main layout-sections layout-grow tone-neutral-plain;
+  }
+  .site-footer {
+    @apply shape-footer type-footer tone-surface-page;
+  }
+  .page-section {
+    @apply layout-stack tone-neutral-plain;
+  }
+  .section-header {
+    @apply layout-stack-tight tone-neutral-plain;
+  }
+  .section-title {
+    @apply type-section-title tone-neutral-plain;
+  }
+  .section-lead {
+    @apply type-lead tone-neutral-subtle;
+  }
+  .section-tools {
+    @apply layout-wrap tone-neutral-plain;
+  }
+  .toggle-chip {
+    @apply pattern-toggle tone-neutral-outline;
+
+    &[aria-pressed="true"] {
+      @apply tone-accent-soft;
+    }
+  }
+}

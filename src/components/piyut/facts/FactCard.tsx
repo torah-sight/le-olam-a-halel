@@ -1,0 +1,31 @@
+import {ScopedAntiHookComponent} from '@react-carburetor/core';
+import type {IFact} from '@/content/facts/IFactGroup';
+import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
+import {localeToken} from '@/stores/locale/localeToken';
+
+/** Props of {@link FactCard}. */
+export interface IFactCardProps {
+    /** The finding. */
+    readonly fact: IFact;
+}
+
+/** One numbered finding with its strength badge. */
+export class FactCard extends ScopedAntiHookComponent<IFactCardProps> {
+    /** Renders the card. */
+    public override render() {
+        const {locale} = this.useCarburetor(this.scoped(localeToken));
+        const {fact} = this.props;
+        return (
+            <article className="fact-card">
+                <div className="fact-head">
+                    <span className="fact-number">{fact.id}</span>
+                    <span className="fact-badge" data-strength={fact.strength}>
+                        {DICTIONARIES[locale].facts.strength[fact.strength]}
+                    </span>
+                </div>
+                <h4 className="fact-title">{fact.title}</h4>
+                <p className="fact-text">{fact.text}</p>
+            </article>
+        );
+    }
+}

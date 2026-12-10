@@ -1,15 +1,56 @@
 {
   "rules": {
-    "carburetor/max-render-depth": ["error", {"max": 3}],
-    "carburetor/max-render-lines": ["error", {"max": 30}],
-    "carburetor/max-line-length": ["error", {"code": 120}],
-    "carburetor/max-folder-files": ["error", {"max": 10}],
-    "carburetor/max-folder-dirs": ["error", {"max": 10}],
+    "carburetor/max-render-depth": [
+      "error",
+      {
+        "max": 3
+      }
+    ],
+    "carburetor/max-render-lines": [
+      "error",
+      {
+        "max": 30
+      }
+    ],
+    "carburetor/max-line-length": [
+      "error",
+      {
+        "code": 120
+      }
+    ],
+    "carburetor/max-folder-files": [
+      "error",
+      {
+        "max": 10
+      }
+    ],
+    "carburetor/max-folder-dirs": [
+      "error",
+      {
+        "max": 10
+      }
+    ],
     "carburetor/require-blank-line-before-tsdoc": "error",
     "carburetor/no-blank-line-after-tsdoc": "error",
-    "carburetor/no-parent-import": ["error", {"roots": [{"path": "src", "prefix": "@/"}]}],
+    "carburetor/no-parent-import": [
+      "error",
+      {
+        "roots": [
+          {
+            "path": "src",
+            "prefix": "@/"
+          }
+        ]
+      }
+    ],
     "carburetor/prefer-readonly-array-param": "error",
-    "carburetor/require-tsdoc": ["error", {"requireParamDocs": true, "requireFieldDocs": true}],
+    "carburetor/require-tsdoc": [
+      "error",
+      {
+        "requireParamDocs": true,
+        "requireFieldDocs": true
+      }
+    ],
     "carburetor/tsdoc-blank-line-before-tags": "error",
     "carburetor/no-async-effect": "error",
     "carburetor/no-async-transaction": "error",
@@ -43,7 +84,12 @@
     "carburetor/require-emit-after-draft-write": "error",
     "carburetor/require-hoisted-constant": "error",
     "carburetor/require-method-for-closure": "error",
-    "carburetor/require-module-function": ["error", {"scope": "all"}],
+    "carburetor/require-module-function": [
+      "error",
+      {
+        "scope": "all"
+      }
+    ],
     "carburetor/require-subscription-disposal": "error",
     "carburetor/require-super-in-lifecycle": "error",
     "carburetor/valid-palette-token": "error",
@@ -59,6 +105,38 @@
     "carburetor/require-function-class": "error"
   },
   "classes": {
-    "css": ["src/styles/**/*.css"]
+    "css": [
+      "src/styles/**/*.css"
+    ],
+    "families": [
+      "neutral",
+      "accent",
+      "shmot",
+      "dvarim"
+    ],
+    "deliveries": {
+      "solid": [
+        "fill",
+        "on-fill"
+      ],
+      "soft": [
+        "wash",
+        "ink"
+      ],
+      "outline": [
+        "edge",
+        "ink"
+      ],
+      "plain": [
+        "ink"
+      ],
+      "subtle": [
+        "ink-subtle"
+      ],
+      "ghost": [
+        "ink",
+        "wash"
+      ]
+    }
   }
 }

@@ -1,10 +1,11 @@
-# Carb Starter
+# Le-Olam Ahalel
 
 **Languages:** English · [Русский](README.ru.md) · [עברית](README.he.md)
 
-A starter for static multilingual sites: English, Russian and Hebrew (right-to-left),
-light and dark themes. Every language is prerendered to its own HTML file:
-`/en/`, `/ru/`, `/he/`. The root `/` sends visitors to the language of their browser.
+A static page for the piyut «לְעוֹלָם אֲהַלֵּל» in English, Russian and Hebrew (right-to-left):
+the text with transliteration and translation, the acrostic of the tenth commandment
+(Shemot 20:14 and Devarim 5:18), a playable triangle of all 465 letters, the verified findings,
+and a player for the song. Light and dark themes; works from a domain, a sub-path or straight from disk.
 
 ## Stack
 
@@ -41,22 +42,21 @@ It never runs in the template repository itself; in a repository created from it
 1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. Settings → Secrets and variables → Actions → Variables: `DEPLOY_PAGES` = `true`.
 
-The base path comes from the Pages settings: `/<repo>/` for a project site, `/` for a custom domain.
-Locally: `BASE_PATH=<repo> pnpm build`.
+All site URLs are relative: the same `dist/site` works on a domain root, under `/<repo>/`
+and when opened straight from disk (`dist/site/index.html`).
 
 ## Structure
 
 ```text
-src/app          page tree and per-render store scope
-src/components   class components (ScopedAntiHookComponent)
+src/content      the piyut (verbatim), glosses, commandment verses, findings, song file
+src/model        words, letters, triangle rows, acrostic links (checked at build time)
+src/components   layout (shared) and piyut sections; class components only
+src/stores       theme, locale, reader's view, player
+src/styles       design-system.css (shared) and piyut.css
 src/i18n         locales, slugs, flags, typed dictionaries
-src/stores       theme and locale stores
-src/styles       Tailwind entry and functional classes
-src/entry        browser (hydrate) and Node (prerender) entries
-src/routing      base path helpers (BASE_PATH)
-public/flags     US, Russia and Israel flags
+src/routing      relative URLs (disk, sub-path, domain)
 root-docs        polydoc sources of this README
-.github          CI and GitHub Pages deploy
 ```
 
+The song: put the file into `public/audio/` and set its path in `src/content/song/SONG_FILE.ts`.
 Edit `root-docs/README`, then run `pnpm docs`; never edit the generated `README*.md` by hand.

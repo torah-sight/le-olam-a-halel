@@ -1,10 +1,11 @@
-# Carb Starter
+# לעולם אהלל
 
 **שפות:** [English](README.md) · [Русский](README.ru.md) · עברית
 
-תבנית התחלה לאתרים סטטיים רב-לשוניים: אנגלית, רוסית ועברית (מימין לשמאל),
-ערכת נושא בהירה וכהה. כל שפה מרונדרת מראש לקובץ HTML נפרד:
-`/en/`, `/ru/`, `/he/`. השורש `/` מפנה את המבקר לשפת הדפדפן שלו.
+דף סטטי לפיוט «לְעוֹלָם אֲהַלֵּל» באנגלית, ברוסית ובעברית (מימין לשמאל):
+הטקסט עם תעתיק ותרגום, האקרוסטיכון על הדיבר העשירי (שמות כ, יד ודברים ה, יח),
+משולש אינטראקטיבי של כל 465 האותיות, הממצאים שנבדקו ונגן לשיר.
+ערכת נושא בהירה וכהה; עובד מדומיין, מתת-נתיב וישירות מהדיסק.
 
 ## טכנולוגיות
 
@@ -41,22 +42,21 @@ typecheck, lint, `docs:check`, build ו-`verify`.
 1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. Settings → Secrets and variables → Actions → Variables: `DEPLOY_PAGES` = `true`.
 
-נתיב הבסיס נלקח מהגדרות Pages: `/<repo>/` לאתר פרויקט, `/` לדומיין משלכם.
-מקומית: `BASE_PATH=<repo> pnpm build`.
+כל הכתובות באתר יחסיות: אותו `dist/site` עובד בשורש דומיין, תחת `/<repo>/`
+וגם כשפותחים אותו ישירות מהדיסק (`dist/site/index.html`).
 
 ## מבנה
 
 ```text
-src/app          עץ הדף ו-scope של המאגרים לכל רינדור
-src/components   רכיבי מחלקה (ScopedAntiHookComponent)
+src/content      הפיוט (מילה במילה), תעתיק ותרגומים, פסוקי הדיבר, ממצאים, קובץ השיר
+src/model        מילים, אותיות, שורות המשולש, קישורי האקרוסטיכון (נבדקים בבנייה)
+src/components   layout (משותף) ומקטעי הפיוט; רכיבי מחלקה בלבד
+src/stores       ערכת נושא, שפה, תצוגת הקורא, נגן
+src/styles       design-system.css (משותף) ו-piyut.css
 src/i18n         שפות, slugs, דגלים, מילונים מוקלדים
-src/stores       מאגרי ערכת נושא ושפה
-src/styles       כניסת Tailwind ומחלקות פונקציונליות
-src/entry        כניסות לדפדפן (hydrate) ול-Node (רינדור מוקדם)
-src/routing      כלים לנתיב הבסיס (BASE_PATH)
-public/flags     דגלי ארה"ב, רוסיה וישראל
+src/routing      כתובות יחסיות (דיסק, תת-נתיב, דומיין)
 root-docs        מקורות polydoc של README זה
-.github          CI ופריסה ל-GitHub Pages
 ```
 
+השיר: שימו את הקובץ ב-`public/audio/` וציינו את הנתיב ב-`src/content/song/SONG_FILE.ts`.
 ערכו את `root-docs/README` והריצו `pnpm docs`; אין לערוך ידנית את קובצי `README*.md` שנוצרו.

@@ -1,0 +1,403 @@
+/* The piyut page: its own tones, traits and Functions on top of design-system.css. */
+
+/* Tones of the two parts: Shemot (sky) and Devarim (rose). */
+@utility tone-shmot-soft {
+  @apply bg-shmot-wash hover:bg-shmot-wash-hover text-shmot-ink focus-visible:outline-shmot-edge;
+}
+@utility tone-shmot-plain {
+  @apply text-shmot-ink focus-visible:outline-shmot-edge;
+}
+@utility tone-shmot-subtle {
+  @apply text-shmot-ink-subtle focus-visible:outline-shmot-edge;
+}
+@utility tone-dvarim-soft {
+  @apply bg-dvarim-wash hover:bg-dvarim-wash-hover text-dvarim-ink focus-visible:outline-dvarim-edge;
+}
+@utility tone-dvarim-plain {
+  @apply text-dvarim-ink focus-visible:outline-dvarim-edge;
+}
+@utility tone-dvarim-subtle {
+  @apply text-dvarim-ink-subtle focus-visible:outline-dvarim-edge;
+}
+
+/* Traits. */
+@utility shape-measure {
+  @apply mx-auto max-w-2xl;
+}
+@utility shape-player {
+  @apply mx-auto w-full max-w-xl p-4 rounded-2xl border sm:p-5;
+}
+@utility shape-play {
+  @apply size-14 rounded-full;
+}
+@utility shape-seek {
+  @apply w-full h-1.5;
+}
+@utility shape-line {
+  @apply py-5 border-b;
+}
+@utility shape-word {
+  @apply px-1 rounded-md;
+}
+@utility shape-board {
+  @apply p-2 rounded-2xl border sm:p-6;
+}
+@utility shape-fit {
+  @apply mx-auto w-max;
+}
+@utility shape-cell {
+  @apply size-[calc((100vw_-_5.5rem)/30)] rounded-[2px] sm:size-[min(1.75rem,calc((100vw_-_12rem)/30))] sm:rounded-[3px];
+}
+@utility shape-letter-button {
+  @apply px-[2px] rounded;
+}
+@utility shape-number {
+  @apply size-7 rounded-full;
+}
+@utility shape-badge {
+  @apply px-2.5 py-0.5 rounded-full;
+}
+@utility type-display-hebrew {
+  @apply font-hebrew text-6xl font-medium sm:text-8xl;
+}
+@utility type-hero-name {
+  @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+}
+@utility type-hero-subtitle {
+  @apply text-lg italic;
+}
+@utility type-center {
+  @apply text-center;
+}
+@utility type-title-small {
+  @apply text-lg font-semibold;
+}
+@utility type-card-title {
+  @apply text-base font-semibold;
+}
+@utility type-time {
+  @apply text-xs tabular-nums;
+}
+@utility type-number {
+  @apply text-xs font-semibold tabular-nums;
+}
+@utility type-hebrew-line {
+  @apply font-hebrew text-2xl sm:text-3xl;
+}
+@utility type-hebrew-verse {
+  @apply font-hebrew text-2xl;
+}
+@utility type-hebrew-big {
+  @apply font-hebrew text-5xl;
+}
+@utility type-hebrew-cell {
+  @apply font-hebrew text-[calc((100vw_-_5.5rem)/38)] leading-none sm:text-[min(1.2rem,calc((100vw_-_12rem)/40))];
+}
+@utility type-translit {
+  @apply text-sm italic;
+}
+@utility layout-hero {
+  @apply flex flex-col items-center gap-4;
+}
+@utility layout-player {
+  @apply flex items-center gap-5;
+}
+@utility layout-line {
+  @apply grid grid-cols-[2rem_1fr] items-baseline gap-3;
+}
+@utility layout-line-body {
+  @apply flex flex-col gap-2 md:flex-row-reverse md:items-baseline md:gap-10;
+}
+@utility layout-half {
+  @apply md:basis-1/2;
+}
+@utility layout-words {
+  @apply flex flex-wrap gap-x-1.5 gap-y-1;
+}
+@utility layout-scroll-x {
+  @apply overflow-x-auto;
+}
+@utility layout-triangle {
+  @apply flex flex-col items-center gap-px sm:gap-[2px];
+}
+@utility layout-triangle-row {
+  @apply flex justify-center gap-px sm:gap-[2px];
+}
+@utility layout-grid {
+  @apply grid gap-4 md:grid-cols-2;
+}
+@utility layout-spread {
+  @apply flex items-center justify-between gap-2;
+}
+@utility layout-fixed {
+  @apply shrink-0;
+}
+@utility layout-inline {
+  @apply inline-flex;
+}
+@utility layout-self-center {
+  @apply self-center;
+}
+
+/* Patterns. */
+@utility pattern-letter-button {
+  @apply focus-ring motion-colors behavior-clickable;
+}
+
+/* Functions. */
+@layer components {
+  .hero-section {
+    @apply layout-hero type-center tone-neutral-plain;
+  }
+  .hero-kicker {
+    @apply type-kicker tone-accent-plain;
+  }
+  .hero-title {
+    @apply type-display-hebrew tone-neutral-plain;
+  }
+  .hero-name {
+    @apply type-hero-name tone-neutral-plain;
+  }
+  .hero-subtitle {
+    @apply type-hero-subtitle tone-neutral-subtle;
+  }
+  .hero-intro {
+    @apply shape-measure layout-stack-tight tone-neutral-subtle;
+  }
+  .hero-paragraph {
+    @apply type-lead tone-neutral-subtle;
+  }
+  .song-player {
+    @apply shape-player layout-player effect-raised tone-surface-raised;
+  }
+  .play-button {
+    @apply shape-play layout-center layout-fixed focus-ring motion-press behavior-clickable tone-accent-solid;
+  }
+  .player-body {
+    @apply layout-stack-tight layout-grow tone-neutral-plain;
+  }
+  .player-title {
+    @apply type-card-title tone-neutral-plain;
+  }
+  .player-seek {
+    @apply shape-seek behavior-clickable tone-accent-plain;
+  }
+  .player-time {
+    @apply type-time tone-neutral-subtle;
+  }
+  .piyut-part {
+    @apply layout-stack-tight tone-neutral-plain;
+  }
+  .part-title {
+    @apply type-kicker tone-neutral-subtle;
+
+    &[data-part="shmot"] {
+      @apply tone-shmot-plain;
+    }
+
+    &[data-part="dvarim"] {
+      @apply tone-dvarim-plain;
+    }
+  }
+  .piyut-lines {
+    @apply layout-page tone-neutral-plain;
+  }
+  .piyut-line {
+    @apply shape-line layout-line tone-neutral-outline;
+  }
+  .line-number {
+    @apply type-number tone-neutral-subtle;
+  }
+  .line-body {
+    @apply layout-line-body tone-neutral-plain;
+  }
+  .line-hebrew {
+    @apply type-hebrew-line layout-words layout-half tone-neutral-plain;
+  }
+  .line-hebrew-solo {
+    @apply type-hebrew-line layout-words tone-neutral-plain;
+  }
+  .line-gloss {
+    @apply layout-stack-tight layout-half tone-neutral-plain;
+  }
+  .line-translit {
+    @apply type-translit tone-neutral-subtle;
+  }
+  .line-translation {
+    @apply type-body tone-neutral-plain;
+  }
+  .piyut-word {
+    @apply shape-word pattern-letter-button tone-neutral-ghost;
+
+    &[aria-pressed="true"] {
+      @apply tone-accent-soft;
+    }
+  }
+  .word-initial {
+    @apply shape-letter-button tone-neutral-plain;
+
+    &[data-mark="acrostic"] {
+      @apply tone-accent-soft;
+    }
+  }
+  .triangle-board {
+    @apply shape-board layout-scroll-x tone-surface-raised;
+  }
+  .triangle-grid {
+    @apply shape-fit layout-triangle tone-neutral-plain;
+  }
+  .triangle-row {
+    @apply layout-triangle-row tone-neutral-plain;
+  }
+  .triangle-letter {
+    @apply shape-cell type-hebrew-cell layout-center pattern-letter-button tone-neutral-plain;
+
+    &[data-mark="selected"] {
+      @apply tone-neutral-solid;
+    }
+
+    &[data-mark="acrostic"] {
+      @apply tone-accent-solid;
+    }
+
+    &[data-mark="muted"] {
+      @apply tone-neutral-subtle;
+    }
+
+    &[data-mark="shmot"] {
+      @apply tone-shmot-soft;
+    }
+
+    &[data-mark="dvarim"] {
+      @apply tone-dvarim-soft;
+    }
+
+    &[data-mark="shmot-muted"] {
+      @apply tone-shmot-subtle;
+    }
+
+    &[data-mark="dvarim-muted"] {
+      @apply tone-dvarim-subtle;
+    }
+  }
+  .details-hint {
+    @apply type-small type-center tone-neutral-subtle;
+  }
+  .word-details {
+    @apply pattern-card type-center tone-surface-raised;
+  }
+  .details-word {
+    @apply type-hebrew-big tone-neutral-plain;
+  }
+  .details-meta {
+    @apply type-caption tone-neutral-subtle;
+  }
+  .details-line {
+    @apply type-hebrew-verse tone-neutral-plain;
+  }
+  .details-translit {
+    @apply type-translit tone-neutral-subtle;
+  }
+  .details-translation {
+    @apply type-body tone-neutral-plain;
+  }
+  .details-source {
+    @apply type-small tone-neutral-subtle;
+  }
+  .details-letter {
+    @apply type-hebrew-verse tone-accent-plain;
+  }
+  .clear-button {
+    @apply pattern-toggle layout-self-center tone-neutral-outline;
+  }
+  .verse-grid {
+    @apply layout-grid tone-neutral-plain;
+  }
+  .verse-card {
+    @apply pattern-card tone-surface-raised;
+  }
+  .verse-reference {
+    @apply type-kicker tone-neutral-subtle;
+
+    &[data-part="shmot"] {
+      @apply tone-shmot-plain;
+    }
+
+    &[data-part="dvarim"] {
+      @apply tone-dvarim-plain;
+    }
+  }
+  .verse-hebrew {
+    @apply layout-stack-tight tone-neutral-plain;
+  }
+  .verse-line {
+    @apply type-hebrew-verse layout-words tone-neutral-plain;
+  }
+  .verse-word {
+    @apply layout-inline tone-neutral-plain;
+  }
+  .verse-letter {
+    @apply shape-letter-button pattern-letter-button tone-neutral-ghost;
+
+    &[aria-pressed="true"] {
+      @apply tone-neutral-solid;
+    }
+  }
+  .verse-gloss {
+    @apply layout-stack-tight tone-neutral-plain;
+  }
+  .verse-translit {
+    @apply type-translit tone-neutral-subtle;
+  }
+  .verse-translation {
+    @apply type-small tone-neutral-plain;
+  }
+  .fact-group {
+    @apply layout-stack-tight tone-neutral-plain;
+  }
+  .group-title {
+    @apply type-title-small tone-neutral-plain;
+  }
+  .fact-grid {
+    @apply layout-grid tone-neutral-plain;
+  }
+  .fact-card {
+    @apply shape-panel layout-stack-tight tone-surface-raised;
+  }
+  .fact-head {
+    @apply layout-spread tone-neutral-plain;
+  }
+  .fact-number {
+    @apply shape-number layout-center type-number tone-neutral-soft;
+  }
+  .fact-badge {
+    @apply shape-badge type-caption tone-neutral-soft;
+
+    &[data-strength="strong"] {
+      @apply tone-accent-soft;
+    }
+
+    &[data-strength="match"] {
+      @apply tone-accent-plain;
+    }
+
+    &[data-strength="weak"] {
+      @apply tone-neutral-subtle;
+    }
+  }
+  .fact-title {
+    @apply type-card-title tone-neutral-plain;
+  }
+  .fact-text {
+    @apply type-small tone-neutral-subtle;
+  }
+  .reliability-note {
+    @apply shape-panel layout-stack-tight tone-surface-raised;
+  }
+  .reliability-title {
+    @apply type-card-title tone-neutral-plain;
+  }
+  .reliability-text {
+    @apply type-small tone-neutral-subtle;
+  }
+}

@@ -60,6 +60,9 @@ function headTags(page, pages) {
     ].join('');
 }
 
+/** Matches an asset URL that Rsbuild wrote relative to the site root. */
+const ROOT_ASSET_RE = /((?:src|href)=")(?:\.\/)?static\//gu;
+
 /**
  * Fills the HTML template with one rendered page.
  *
@@ -75,16 +78,17 @@ function fillTemplate(template, page, pages) {
     return withTitle
         .replace(/<html[^>]*>/u, `<html lang="${page.locale}" dir="${page.dir}">`)
         .replace('</head>', `${headTags(page, pages)}</head>`)
+        .replace(ROOT_ASSET_RE, '$1../static/')
         .replace(/<div id="?root"?><\/div>/u, `<div id="root">${page.html}</div>`);
 }
 
 /**
- * A `[locale, path]` pair of a page.
+ * The locale slug of a page.
  *
  * @param page - rendered page
  */
-function pageEntry(page) {
-    return [page.locale, page.path];
+function pageLocale(page) {
+    return page.locale;
 }
 
 /**
@@ -93,7 +97,7 @@ function pageEntry(page) {
  * @param page - rendered page
  */
 function languageItem(page) {
-    return `<li><a href="${page.path}" hreflang="${page.locale}">${escapeHtml(page.title)}</a></li>`;
+    return `<li><a href="${page.locale}/index.html" hreflang="${page.locale}">${escapeHtml(page.title)}</a></li>`;
 }
 
 /**
@@ -102,8 +106,8 @@ function languageItem(page) {
  * @param pages - every language version; the first one is the fallback
  */
 function redirectPage(pages) {
-    const paths = JSON.stringify(Object.fromEntries(pages.map(pageEntry)));
-    const fallback = pages[0].path;
+    const locales = JSON.stringify(pages.map(pageLocale));
+    const fallback = pages[0].locale;
     const links = pages.map(languageItem);
     return `<!doctype html>
 <html lang="en">
@@ -113,17 +117,19 @@ function redirectPage(pages) {
 <title>${escapeHtml(pages[0].title)}</title>
 <script>
 (function () {
-  var paths = ${paths};
+  var locales = ${locales};
+  var target = ${JSON.stringify(fallback)};
   var wanted = navigator.languages || [navigator.language];
   for (var i = 0; i < wanted.length; i++) {
     var code = String(wanted[i]).slice(0, 2).toLowerCase();
     if (code === 'iw') code = 'he';
-    if (Object.prototype.hasOwnProperty.call(paths, code)) return location.replace(paths[code]);
+    if (locales.indexOf(code) !== -1) { target = code; break; }
   }
-  location.replace(${JSON.stringify(fallback)});
+  // file:// does not open a folder's index.html by itself
+  location.replace(target + '/' + (location.protocol === 'file:' ? 'index.html' : ''));
 })();
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=${fallback}" /></noscript>
+<noscript><meta http-equiv="refresh" content="0; url=${fallback}/index.html" /></noscript>
 </head>
 <body><ul>${links.join('')}</ul></body>
 </html>
