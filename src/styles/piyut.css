@@ -10,6 +10,9 @@
 @utility tone-shmot-subtle {
   @apply text-shmot-ink-subtle focus-visible:outline-shmot-edge;
 }
+@utility tone-mark-plain {
+  @apply text-mark-ink focus-visible:outline-mark-edge;
+}
 @utility tone-dvarim-soft {
   @apply bg-dvarim-wash hover:bg-dvarim-wash-hover text-dvarim-ink focus-visible:outline-dvarim-edge;
 }
@@ -490,7 +493,10 @@
     @apply type-kicker tone-neutral-subtle;
   }
   .echo-piyut {
-    @apply type-hebrew-verse tone-accent-plain;
+    @apply type-hebrew-verse tone-neutral-plain;
+  }
+  .echo-hit {
+    @apply tone-mark-plain;
   }
   .echo-verse {
     @apply type-hebrew-quote tone-neutral-plain;

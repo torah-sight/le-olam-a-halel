@@ -44,6 +44,8 @@
   --palette-rose-800: #6c2c42;
   --palette-rose-900: #4f2131;
   --palette-rose-950: #30131d;
+  --palette-red-300: #f28b82;
+  --palette-red-700: #b3261e;
 }
 
 /* Dark theme: night ink, the same gold. */
@@ -73,6 +75,8 @@
   --color-dvarim-ink: var(--palette-rose-300);
   --color-dvarim-ink-subtle: var(--palette-rose-800);
   --color-dvarim-edge: var(--palette-rose-700);
+  --color-mark-ink: var(--palette-red-300);
+  --color-mark-edge: var(--palette-red-700);
   --color-surface-page: var(--palette-stone-950);
   --color-surface-raised: var(--palette-stone-925);
   --color-surface-overlay: var(--palette-stone-950);
@@ -106,6 +110,8 @@
   --color-dvarim-ink: var(--palette-rose-700);
   --color-dvarim-ink-subtle: var(--palette-rose-400);
   --color-dvarim-edge: var(--palette-rose-300);
+  --color-mark-ink: var(--palette-red-700);
+  --color-mark-edge: var(--palette-red-300);
   --color-surface-page: var(--palette-white);
   --color-surface-raised: var(--palette-stone-50);
   --color-surface-overlay: var(--palette-white);

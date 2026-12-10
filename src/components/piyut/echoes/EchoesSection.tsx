@@ -12,7 +12,7 @@ import {localeToken} from '@/stores/locale/localeToken';
  * @param echo - the echo
  */
 function renderEcho(echo: IEcho): JSX.Element {
-    return <EchoCard key={`${echo.line}:${echo.piyut}`} echo={echo} />;
+    return <EchoCard key={`${echo.line}:${echo.piyut.join('|')}`} echo={echo} />;
 }
 
 /** Where the words of the piyut meet the verses of Tehillim about the Torah. */
