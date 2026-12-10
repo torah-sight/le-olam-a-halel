@@ -94,14 +94,36 @@ describe('ComfortableStart', () => {
         expect(ready).not.toHaveBeenCalled();
     });
 
-    it('waits while nothing has been buffered yet', () => {
+    it('waits a little while nothing has been buffered yet', () => {
         const r = rig();
         const ready = rs.fn();
         new ComfortableStart(r.audio, ready);
         r.set({duration: 188, buffered: 0});
         r.tick(250);
-        r.tick(5000);
+        r.tick(2000);
         expect(ready).not.toHaveBeenCalled();
+    });
+
+    it('starts anyway when nothing at all arrives, as in a browser that loads only on play()', () => {
+        const r = rig();
+        const ready = rs.fn();
+        new ComfortableStart(r.audio, ready);
+        r.tick(2000);
+        expect(ready).not.toHaveBeenCalled();
+        r.tick(600);
+        expect(ready).toHaveBeenCalledTimes(1);
+    });
+
+    it('starts anyway when the download stands still after the start of the file', () => {
+        const r = rig();
+        const ready = rs.fn();
+        new ComfortableStart(r.audio, ready);
+        r.set({duration: 188, buffered: 3});
+        r.tick(250);
+        r.tick(2000);
+        expect(ready).not.toHaveBeenCalled();
+        r.tick(500);
+        expect(ready).toHaveBeenCalledTimes(1);
     });
 
     it('starts at once when the whole file is in', () => {
@@ -172,13 +194,13 @@ describe('ComfortableStart', () => {
         expect(ready).toHaveBeenCalledTimes(1);
     });
 
-    it('does not take a hold for readiness while there is little buffered ahead', () => {
+    it('does not take a short hold for readiness while there is little buffered ahead', () => {
         const r = rig();
         const ready = rs.fn();
         new ComfortableStart(r.audio, ready);
         r.set({duration: 188, buffered: 4, networkState: 1});
         r.tick(250);
-        r.tick(5000);
+        r.tick(1600);
         expect(ready).not.toHaveBeenCalled();
     });
 
@@ -187,6 +209,17 @@ describe('ComfortableStart', () => {
         const ready = rs.fn();
         new ComfortableStart(r.audio, ready);
         r.set({duration: 188, buffered: 1.2, networkState: 1});
+        r.fire('suspend');
+        r.tick(500);
+        expect(ready).not.toHaveBeenCalled();
+        r.tick(600);
+        expect(ready).toHaveBeenCalledTimes(1);
+    });
+
+    it('starts a second after a suspend even before the length is known (preload none)', () => {
+        const r = rig();
+        const ready = rs.fn();
+        new ComfortableStart(r.audio, ready);
         r.fire('suspend');
         r.tick(500);
         expect(ready).not.toHaveBeenCalled();

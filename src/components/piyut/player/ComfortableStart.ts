@@ -34,6 +34,12 @@ const SUSPEND_AHEAD_SECONDS = 10;
  */
 const SUSPENDED_START_MS = 1000;
 
+/**
+ * How long nothing may arrive, counted from the press or from the last data, before playback starts anyway,
+ * milliseconds. Some browsers (mobile Chrome with data saving) fetch nothing at all until play() is called.
+ */
+const STILL_START_MS = 2500;
+
 /** Growth after a `suspend` that means the browser resumed the download, seconds of audio. */
 const RESUME_SECONDS = 0.5;
 
@@ -54,6 +60,15 @@ export class ComfortableStart {
 
     /** Interval timer of the periodic check. */
     private readonly timer: number;
+
+    /** Wall time the watch began, milliseconds. */
+    private readonly watchedSince: number;
+
+    /** Most audio downloaded so far, seconds. */
+    private grownTo = 0;
+
+    /** Wall time the download last grew, milliseconds; 0 until it has. */
+    private grownAt = 0;
 
     /** Wall time data first arrived, milliseconds; 0 until then. */
     private startedAt = 0;
@@ -85,6 +100,7 @@ export class ComfortableStart {
     public constructor(audio: HTMLAudioElement, onReady: () => void) {
         this.audio = audio;
         this.onReady = onReady;
+        this.watchedSince = performance.now();
         for (const name of EVENTS) {
             audio.addEventListener(name, this.check);
         }
@@ -114,24 +130,32 @@ export class ComfortableStart {
     /** Starts playback if the rest of the file will arrive in time. */
     @bind
     protected check(): void {
-        const {duration, currentTime} = this.audio;
-        if (this.done || !Number.isFinite(duration) || duration <= 0) {
+        if (this.done) {
             return;
         }
-        const buffered = bufferedEnd(this.audio);
         const now = performance.now();
-        if (buffered <= 0) {
+        const buffered = bufferedEnd(this.audio);
+        if (buffered > this.grownTo) {
+            this.grownTo = buffered;
+            this.grownAt = now;
+        }
+        if (this.suspendedAt !== 0 && buffered > this.bufferedAtSuspend + RESUME_SECONDS) {
+            this.suspendedAt = 0;
+        }
+        const suspended = this.suspendedAt !== 0 && now - this.suspendedAt >= SUSPENDED_START_MS;
+        if (suspended || now - Math.max(this.watchedSince, this.grownAt) >= STILL_START_MS) {
+            this.ready();
+            return;
+        }
+        const {duration, currentTime} = this.audio;
+        if (!Number.isFinite(duration) || duration <= 0 || buffered <= 0) {
             return;
         }
         if (this.startedAt === 0) {
             this.startedAt = now;
             this.bufferedAtStart = buffered;
         }
-        if (this.suspendedAt !== 0 && buffered > this.bufferedAtSuspend + RESUME_SECONDS) {
-            this.suspendedAt = 0;
-        }
-        const suspended = this.suspendedAt !== 0 && now - this.suspendedAt >= SUSPENDED_START_MS;
-        if (buffered >= duration - 0.25 || suspended || this.heldWithEnough(buffered, currentTime, now)) {
+        if (buffered >= duration - 0.25 || this.heldWithEnough(buffered, currentTime, now)) {
             this.ready();
             return;
         }
