@@ -3,5 +3,6 @@ export default [
   "stack",
   "commands",
   "deploy",
-  "structure"
+  "structure",
+  "license"
 ]

@@ -11,7 +11,7 @@ Node.js 24+ and pnpm.
 | `pnpm typecheck` | TypeScript check |
 | `pnpm lint` | `carburetor-lint` over `src` and `scripts` |
 | `pnpm verify` | check that every language page was prerendered |
-| `pnpm docs` / `pnpm docs:check` | regenerate / verify the READMEs |
+| `pnpm run docs` / `pnpm docs:check` | regenerate / verify the READMEs |
 
 >>>>> lang=ru
 ## Команды
@@ -26,7 +26,7 @@ Node.js 24+ and pnpm.
 | `pnpm typecheck` | проверка TypeScript |
 | `pnpm lint` | `carburetor-lint` по `src` и `scripts` |
 | `pnpm verify` | проверить, что страницы всех языков отрисованы |
-| `pnpm docs` / `pnpm docs:check` | пересобрать / проверить README |
+| `pnpm run docs` / `pnpm docs:check` | пересобрать / проверить README |
 
 >>>>> lang=he
 ## פקודות
@@ -41,5 +41,5 @@ Node.js 24+ and pnpm.
 | `pnpm typecheck` | בדיקת TypeScript |
 | `pnpm lint` | `carburetor-lint` על `src` ו-`scripts` |
 | `pnpm verify` | בדיקה שדפי כל השפות רונדרו מראש |
-| `pnpm docs` / `pnpm docs:check` | יצירה / בדיקה של קובצי README |
+| `pnpm run docs` / `pnpm docs:check` | יצירה / בדיקה של קובצי README |
 

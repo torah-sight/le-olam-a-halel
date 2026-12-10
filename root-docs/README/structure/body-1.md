@@ -13,7 +13,8 @@ root-docs        polydoc sources of this README
 ```
 
 The song: put the file into `public/audio/` and set its path in `src/content/song/SONG_FILE.ts`.
-Edit `root-docs/README`, then run `pnpm docs`; never edit the generated `README*.md` by hand.
+Edit `root-docs/README`, then run `pnpm run docs`; never edit the generated `README*.md` by hand.
+
 >>>>> lang=ru
 ## Структура
 
@@ -29,7 +30,8 @@ root-docs        исходники этого README для polydoc
 ```
 
 Песня: положите файл в `public/audio/` и укажите путь в `src/content/song/SONG_FILE.ts`.
-Правьте `root-docs/README` и запускайте `pnpm docs`; сгенерированные `README*.md` вручную не правятся.
+Правьте `root-docs/README` и запускайте `pnpm run docs`; сгенерированные `README*.md` вручную не правятся.
+
 >>>>> lang=he
 ## מבנה
 
@@ -45,4 +47,5 @@ root-docs        מקורות polydoc של README זה
 ```
 
 השיר: שימו את הקובץ ב-`public/audio/` וציינו את הנתיב ב-`src/content/song/SONG_FILE.ts`.
-ערכו את `root-docs/README` והריצו `pnpm docs`; אין לערוך ידנית את קובצי `README*.md` שנוצרו.
+ערכו את `root-docs/README` והריצו `pnpm run docs`; אין לערוך ידנית את קובצי `README*.md` שנוצרו.
+

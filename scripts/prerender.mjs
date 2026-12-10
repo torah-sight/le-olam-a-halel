@@ -60,6 +60,14 @@ function headTags(page, pages) {
     ].join('');
 }
 
+/**
+ * Runs first in every page: an address like `/repo/ru` (no slash, not a file) goes to `/repo/ru/`, so the
+ * relative URLs resolve on hosts that do not add the slash themselves. GitHub Pages already does.
+ */
+const SLASH_GUARD =
+    "<script>(function(){var p=location.pathname;if(location.protocol!=='file:'&&!/\\/$|\\.html?$/.test(p)){" +
+    "location.replace(p+'/'+location.search+location.hash)}})()</script>";
+
 /** Matches an asset URL that Rsbuild wrote relative to the site root. */
 const ROOT_ASSET_RE = /((?:src|href)=")(?:\.\/)?static\//gu;
 
@@ -77,7 +85,7 @@ function fillTemplate(template, page, pages) {
         : template.replace('</head>', `${title}</head>`);
     return withTitle
         .replace(/<html[^>]*>/u, `<html lang="${page.locale}" dir="${page.dir}">`)
-        .replace('</head>', `${headTags(page, pages)}</head>`)
+        .replace('</head>', `${SLASH_GUARD}${headTags(page, pages)}</head>`)
         .replace(ROOT_ASSET_RE, '$1../static/')
         .replace(/<div id="?root"?><\/div>/u, `<div id="root">${page.html}</div>`);
 }
@@ -115,6 +123,7 @@ function redirectPage(pages) {
 <meta charset="UTF-8" />
 <meta name="robots" content="noindex" />
 <title>${escapeHtml(pages[0].title)}</title>
+${SLASH_GUARD}
 <script>
 (function () {
   var locales = ${locales};

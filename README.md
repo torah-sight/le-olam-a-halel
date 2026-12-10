@@ -2,6 +2,8 @@
 
 **Languages:** English · [Русский](README.ru.md) · [עברית](README.he.md)
 
+**Site:** [English](https://torah-sight.github.io/le-olam-a-halel/en/) · [Русский](https://torah-sight.github.io/le-olam-a-halel/ru/) · [עברית](https://torah-sight.github.io/le-olam-a-halel/he/)
+
 A static page for the piyut «לְעוֹלָם אֲהַלֵּל» in English, Russian and Hebrew (right-to-left):
 the text with transliteration and translation, the acrostic of the tenth commandment
 (Shemot 20:14 and Devarim 5:18), a playable triangle of all 465 letters, the verified findings,
@@ -29,7 +31,7 @@ Node.js 24+ and pnpm.
 | `pnpm typecheck` | TypeScript check |
 | `pnpm lint` | `carburetor-lint` over `src` and `scripts` |
 | `pnpm verify` | check that every language page was prerendered |
-| `pnpm docs` / `pnpm docs:check` | regenerate / verify the READMEs |
+| `pnpm run docs` / `pnpm docs:check` | regenerate / verify the READMEs |
 
 ## CI and deploy
 
@@ -59,4 +61,16 @@ root-docs        polydoc sources of this README
 ```
 
 The song: put the file into `public/audio/` and set its path in `src/content/song/SONG_FILE.ts`.
-Edit `root-docs/README`, then run `pnpm docs`; never edit the generated `README*.md` by hand.
+Edit `root-docs/README`, then run `pnpm run docs`; never edit the generated `README*.md` by hand.
+
+## License
+
+Copyright © 2026 PHPCraftdream.
+
+The code is free software under the [GNU General Public License](LICENSE), version 3 or, at your option,
+any later version (`GPL-3.0-or-later`).
+
+The text of the piyut with its transliteration and translations, the recording of the song and the pictures
+are **not** part of that licence: all rights reserved, see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+A fork must bring its own text, recording and pictures. Fonts and other third-party material:
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
