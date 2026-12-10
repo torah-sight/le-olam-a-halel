@@ -18,5 +18,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "rsbuild.config.ts"]
+  "include": ["src", "tests", "rsbuild.config.ts", "rstest.config.ts"]
 }

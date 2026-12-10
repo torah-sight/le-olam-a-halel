@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   check:
-    name: Typecheck, lint, docs, build
+    name: Typecheck, lint, docs, tests, build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -37,6 +37,9 @@ jobs:
 
       - name: READMEs match root-docs
         run: pnpm docs:check
+
+      - name: Tests with coverage
+        run: pnpm test:coverage
 
       - name: Build and prerender every language
         run: pnpm build
