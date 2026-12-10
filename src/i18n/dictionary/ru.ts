@@ -29,6 +29,7 @@ export const ru: IDictionary = {
         volume: 'Громкость',
         loading: 'Загрузка',
         soon: 'Запись скоро',
+        download: 'Скачать MP3',
     },
     text: {
         title: 'Текст',

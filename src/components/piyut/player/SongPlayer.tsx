@@ -42,8 +42,24 @@ const VOLUME_ICON = (
     </svg>
 );
 
+/** Arrow into a tray, for the download link. */
+const DOWNLOAD_ICON = (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none">
+        <path
+            d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+    </svg>
+);
+
 /** Where the recording is served from, or null while there is none. */
 const SONG_URL = SONG_FILE === null ? null : fromSiteRoot(SONG_FILE);
+
+/** The file name a download is saved under. */
+const SONG_NAME = SONG_FILE?.split('/').pop() ?? '';
 
 /** The values the player renders from. */
 type TPlayerView = Pick<
@@ -78,6 +94,28 @@ function timeLabel(labels: IDictionary['player'], view: TPlayerView): string {
         return `${labels.loading} ${Math.round(downloadShare(view) * 100)}%`;
     }
     return view.duration > 0 ? `${formatTime(view.current)} / ${formatTime(view.duration)}` : formatTime(0);
+}
+
+/**
+ * The link that saves the recording as a file; nothing while there is none.
+ *
+ * @param labels - player strings
+ */
+function downloadLink(labels: IDictionary['player']): JSX.Element | null {
+    if (SONG_URL === null) {
+        return null;
+    }
+    return (
+        <a
+            className="player-download"
+            href={SONG_URL}
+            download={SONG_NAME}
+            aria-label={labels.download}
+            title={labels.download}
+        >
+            {DOWNLOAD_ICON}
+        </a>
+    );
 }
 
 /**
@@ -406,6 +444,7 @@ export class SongPlayer extends ScopedAntiHookComponent {
                 </button>
                 {this.renderBody(labels, view)}
                 {this.renderVolume(labels, view.volume)}
+                {downloadLink(labels)}
             </section>
         );
     }

@@ -29,6 +29,7 @@ export const en: IDictionary = {
         volume: 'Volume',
         loading: 'Loading',
         soon: 'Recording soon',
+        download: 'Download MP3',
     },
     text: {
         title: 'Text',

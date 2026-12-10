@@ -29,6 +29,7 @@ export const he: IDictionary = {
         volume: 'עוצמת קול',
         loading: 'טעינה',
         soon: 'ההקלטה בקרוב',
+        download: 'הורדת MP3',
     },
     text: {
         title: 'הטקסט',

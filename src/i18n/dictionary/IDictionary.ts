@@ -47,6 +47,8 @@ export interface IDictionary {
         readonly loading: string;
         /** Shown while there is no recording yet. */
         readonly soon: string;
+        /** Label of the link that saves the recording as an MP3 file. */
+        readonly download: string;
     };
     /** The text section. */
     readonly text: {

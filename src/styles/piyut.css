@@ -39,6 +39,9 @@
 @utility shape-play {
   @apply size-11 rounded-full lg:size-8;
 }
+@utility shape-download {
+  @apply size-9 rounded-full lg:size-7;
+}
 @utility shape-dock-space {
   @apply h-20;
 }
@@ -146,7 +149,7 @@
   @apply fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 lg:static;
 }
 @utility shape-player {
-  @apply mx-auto max-w-md rounded-full border py-1.5 pl-1.5 pr-4 sm:max-w-lg lg:w-[28rem] lg:max-w-none lg:py-0.5 lg:pl-0.5 lg:pr-3 xl:w-[32rem];
+  @apply mx-auto max-w-md rounded-full border p-1.5 sm:max-w-lg lg:w-[28rem] lg:max-w-none lg:p-0.5 xl:w-[32rem];
 }
 @utility layout-narrow-only {
   @apply lg:hidden;
@@ -314,6 +317,9 @@
   }
   .player-time {
     @apply type-time tone-neutral-subtle;
+  }
+  .player-download {
+    @apply shape-download layout-center layout-fixed focus-ring motion-press behavior-clickable tone-neutral-ghost;
   }
   .piyut-part {
     @apply layout-stack-tight tone-neutral-plain;

@@ -138,6 +138,18 @@ describe('before the first press', () => {
     });
 });
 
+describe('download link', () => {
+    it('saves the MP3 under its own name and leaves the player unloaded', async () => {
+        const link = one<HTMLAnchorElement>('.player-download');
+        expect(link.getAttribute('href')).toBe(SONG);
+        expect(link.getAttribute('download')).toBe('le-olam-ahalel.mp3');
+        expect(link.getAttribute('aria-label')).toBe(LABELS.download);
+        expect(link.title).toBe(LABELS.download);
+        expect(audio().hasAttribute('src')).toBe(false);
+        expect(play).not.toHaveBeenCalled();
+    });
+});
+
 describe('first press', () => {
     it('starts the download and shows it: spinner, percentage, download bar', async () => {
         await press();
