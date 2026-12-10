@@ -77,6 +77,8 @@ export const en: IDictionary = {
         kicker: 'Songs on Telegram',
         text: 'This piyut and other songs are published on our Telegram channel. Join us — new recordings arrive there first.',
         open: 'Open in Telegram',
+        heartAlt: 'A heart with the glowing letters “Do not covet”',
+        heartCaption: {title: 'You shall not covet', translit: 'Lo Tachmod'},
     },
     footer: 'Le-olam rachamav al kulam — forever His mercy is upon all.',
 };

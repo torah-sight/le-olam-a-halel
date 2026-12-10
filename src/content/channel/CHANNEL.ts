@@ -6,4 +6,6 @@ export const CHANNEL = {
     url: 'https://t.me/levi_collection',
     /** Channel picture inside `public/`. */
     image: 'images/levi-collection.webp',
+    /** Picture of a heart with the glowing letters "lo tachmod", with a transparent background. */
+    heart: 'images/heart-lo-tachmod.webp',
 } as const;

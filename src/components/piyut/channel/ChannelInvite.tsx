@@ -1,6 +1,8 @@
 import {ScopedAntiHookComponent} from '@react-carburetor/core';
+import type {JSX} from 'react';
 import {CHANNEL} from '@/content/channel/CHANNEL';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
+import type {IDictionary} from '@/i18n/dictionary/IDictionary';
 import {fromSiteRoot} from '@/routing/fromSiteRoot';
 import {localeToken} from '@/stores/locale/localeToken';
 
@@ -11,24 +13,64 @@ const TELEGRAM_ICON = (
     </svg>
 );
 
-/** Invitation to the Telegram channel with the music, at the bottom of the page. */
+/**
+ * Renders the card with the channel picture, name, invitation and the link.
+ *
+ * @param labels - channel strings
+ */
+function renderCard(labels: IDictionary['channel']): JSX.Element {
+    return (
+        <div className="channel-card">
+            <img className="channel-image" src={fromSiteRoot(CHANNEL.image)} alt="" width={160} height={160} />
+            <div className="channel-body">
+                <p className="channel-kicker">{labels.kicker}</p>
+                <h2 className="channel-name" dir="ltr">{CHANNEL.name}</h2>
+                <p className="channel-text">{labels.text}</p>
+                <a className="channel-link" href={CHANNEL.url} target="_blank" rel="noopener noreferrer">
+                    {TELEGRAM_ICON}
+                    {labels.open}
+                </a>
+            </div>
+        </div>
+    );
+}
+
+/**
+ * Renders the caption above the heart: what the letters say and how they sound; nothing when absent.
+ *
+ * @param caption - caption strings, or null
+ */
+function renderCaption(caption: IDictionary['channel']['heartCaption']): JSX.Element | null {
+    if (caption === null) {
+        return null;
+    }
+    return (
+        <p className="heart-caption">
+            <span className="heart-title">{caption.title}</span>
+            <span className="heart-translit">{caption.translit}</span>
+        </p>
+    );
+}
+
+/** The heart picture above the invitation to the Telegram channel with the music, at the bottom of the page. */
 export class ChannelInvite extends ScopedAntiHookComponent {
-    /** Renders the invitation. */
+    /** Renders the picture and the invitation. */
     public override render() {
         const {locale} = this.useCarburetor(this.scoped(localeToken));
         const labels = DICTIONARIES[locale].channel;
         return (
-            <section id="channel" className="channel-card">
-                <img className="channel-image" src={fromSiteRoot(CHANNEL.image)} alt="" width={160} height={160} />
-                <div className="channel-body">
-                    <p className="channel-kicker">{labels.kicker}</p>
-                    <h2 className="channel-name" dir="ltr">{CHANNEL.name}</h2>
-                    <p className="channel-text">{labels.text}</p>
-                    <a className="channel-link" href={CHANNEL.url} target="_blank" rel="noopener noreferrer">
-                        {TELEGRAM_ICON}
-                        {labels.open}
-                    </a>
-                </div>
+            <section id="channel" className="channel-block">
+                {renderCaption(labels.heartCaption)}
+                <img
+                    className="channel-heart"
+                    src={fromSiteRoot(CHANNEL.heart)}
+                    alt={labels.heartAlt}
+                    width={720}
+                    height={960}
+                    loading="lazy"
+                    decoding="async"
+                />
+                {renderCard(labels)}
             </section>
         );
     }

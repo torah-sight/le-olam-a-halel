@@ -9,6 +9,7 @@ function createPlayer(): PlayerCarburetor {
         current: 0,
         duration: 0,
         buffered: 0,
+        downloading: false,
         volume: 1,
         fileShare: 0,
         fileKnown: false,

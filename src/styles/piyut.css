@@ -78,6 +78,9 @@
 @utility shape-letter-button {
   @apply px-[2px] rounded;
 }
+@utility shape-channel-heart {
+  @apply h-auto w-84 max-w-full sm:w-108;
+}
 @utility shape-channel-image {
   @apply size-32 rounded-2xl sm:size-40;
 }
@@ -192,8 +195,26 @@
 @utility layout-clip {
   @apply inline-flex overflow-hidden;
 }
+@utility shape-lines {
+  @apply ps-5;
+}
+@utility type-lines {
+  @apply list-disc;
+}
+@utility type-centered {
+  @apply text-center;
+}
+@utility layout-caption {
+  @apply flex flex-col items-center gap-0.5;
+}
+@utility layout-channel-block {
+  @apply flex flex-col items-center gap-4;
+}
 @utility layout-channel {
   @apply flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-8;
+}
+@utility layout-stretch {
+  @apply self-stretch;
 }
 @utility layout-channel-body {
   @apply flex flex-col items-center gap-2 sm:items-start;
@@ -484,10 +505,25 @@
     @apply type-small tone-neutral-subtle;
   }
   .channel-card {
-    @apply shape-card layout-channel effect-raised tone-surface-raised;
+    @apply shape-card layout-channel layout-stretch effect-raised tone-surface-raised;
   }
   .channel-image {
     @apply shape-channel-image layout-fixed tone-neutral-plain;
+  }
+  .channel-block {
+    @apply layout-channel-block tone-neutral-plain;
+  }
+  .heart-caption {
+    @apply layout-caption type-centered tone-neutral-plain;
+  }
+  .heart-title {
+    @apply type-section-title tone-neutral-plain;
+  }
+  .heart-translit {
+    @apply type-translit tone-neutral-subtle;
+  }
+  .channel-heart {
+    @apply shape-channel-heart layout-fixed tone-neutral-plain;
   }
   .channel-body {
     @apply layout-channel-body type-center-narrow tone-neutral-plain;
@@ -545,5 +581,11 @@
   }
   .fact-text {
     @apply type-body tone-neutral-plain;
+  }
+  .fact-lines {
+    @apply shape-lines type-lines layout-stack-tight type-body tone-neutral-plain;
+  }
+  .fact-line {
+    @apply tone-neutral-plain;
   }
 }

@@ -5,7 +5,7 @@ import type {IPlayerState} from '@/stores/player/IPlayerState';
 type TPlayerNumber = 'current' | 'duration' | 'buffered' | 'volume';
 
 /** Fields of the player state that hold a flag. */
-type TPlayerFlag = 'playing' | 'loading';
+type TPlayerFlag = 'playing' | 'loading' | 'downloading';
 
 /**
  * Records a number.
@@ -58,6 +58,15 @@ export class PlayerCarburetor extends Carburetor<IPlayerState> {
      */
     public setLoading(loading: boolean): void {
         this.update(assignFlag, 'loading', loading);
+    }
+
+    /**
+     * Records whether the first download of the file is still going on.
+     *
+     * @param downloading - going on or not
+     */
+    public setDownloading(downloading: boolean): void {
+        this.update(assignFlag, 'downloading', downloading);
     }
 
     /**

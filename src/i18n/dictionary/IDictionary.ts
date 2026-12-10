@@ -124,6 +124,15 @@ export interface IDictionary {
         readonly text: string;
         /** Button label. */
         readonly open: string;
+        /** Description of the heart picture. */
+        readonly heartAlt: string;
+        /** Caption above the picture; null on the Hebrew page, where the picture speaks for itself. */
+        readonly heartCaption: {
+            /** The words of the picture in the page language. */
+            readonly title: string;
+            /** Their transliteration. */
+            readonly translit: string;
+        } | null;
     };
     /** Footer note. */
     readonly footer: string;

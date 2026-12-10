@@ -48,7 +48,7 @@ const SONG_URL = SONG_FILE === null ? null : fromSiteRoot(SONG_FILE);
 /** The values the player renders from. */
 type TPlayerView = Pick<
     IPlayerState,
-    'playing' | 'loading' | 'current' | 'duration' | 'buffered' | 'volume' | 'fileShare' | 'fileKnown'
+    'playing' | 'loading' | 'current' | 'duration' | 'buffered' | 'downloading' | 'volume' | 'fileShare' | 'fileKnown'
 >;
 
 /**
@@ -81,15 +81,16 @@ function timeLabel(labels: IDictionary['player'], view: TPlayerView): string {
 }
 
 /**
- * Whether the file is still downloading: from the first press until all of it is in.
+ * Whether the download bar shows: only during the first download, from the first press until the
+ * file is in, or the browser stops loading. Later buffering (a loop, a seek) never brings it back.
  *
  * @param view - player state
  */
 function isDownloading(view: TPlayerView): boolean {
-    if (view.fileKnown) {
-        return view.fileShare < 1;
+    if (!view.downloading) {
+        return false;
     }
-    return view.loading || (view.duration > 0 && view.buffered < view.duration - 0.25);
+    return view.fileKnown ? view.fileShare < 1 : !(view.duration > 0 && view.buffered >= view.duration - 0.25);
 }
 
 /**
@@ -103,6 +104,9 @@ export class SongPlayer extends ScopedAntiHookComponent {
 
     /** The pending start while the file loads, if any. */
     private pendingStart: ComfortableStart | null = null;
+
+    /** Whether the service worker reports the download, so the audio element's pauses do not end it. */
+    private shareKnown = false;
 
     /**
      * Keeps the `<audio>` element for the controls.
@@ -133,7 +137,26 @@ export class SongPlayer extends ScopedAntiHookComponent {
      */
     @bind
     protected recordFileShare(share: number | null): void {
-        this.scoped(playerToken).setFileShare(share);
+        const store = this.scoped(playerToken);
+        this.shareKnown = share !== null;
+        store.setFileShare(share);
+        if (share !== null) {
+            store.setDownloading(share < 1);
+        }
+    }
+
+    /** Ends the first download: the bar is gone for good, whatever the browser loads later. */
+    @bind
+    protected settleDownload(): void {
+        this.scoped(playerToken).setDownloading(false);
+    }
+
+    /** The browser stopped loading by itself; with a service worker the download goes on without it. */
+    @bind
+    protected onSuspend(): void {
+        if (!this.shareKnown) {
+            this.settleDownload();
+        }
     }
 
     /** Returns the cleanup for {@link useEffects}. */
@@ -180,6 +203,7 @@ export class SongPlayer extends ScopedAntiHookComponent {
         // Setting the source starts the load; an extra load() would restart the request.
         audio.src = url;
         this.scoped(playerToken).setLoading(true);
+        this.scoped(playerToken).setDownloading(true);
         this.pendingStart = new ComfortableStart(audio, this.playWhenReady);
     }
 
@@ -230,7 +254,11 @@ export class SongPlayer extends ScopedAntiHookComponent {
      */
     @bind
     protected onProgress(event: SyntheticEvent<HTMLAudioElement>): void {
-        this.scoped(playerToken).setBuffered(bufferedEnd(event.currentTarget));
+        const audio = event.currentTarget;
+        this.scoped(playerToken).setBuffered(bufferedEnd(audio));
+        if (audio.duration > 0 && bufferedEnd(audio) >= audio.duration - 0.25 && !this.shareKnown) {
+            this.settleDownload();
+        }
     }
 
     /**
@@ -242,6 +270,7 @@ export class SongPlayer extends ScopedAntiHookComponent {
     protected onError(event: SyntheticEvent<HTMLAudioElement>): void {
         const audio = event.currentTarget;
         this.cancelPendingStart();
+        this.settleDownload();
         audio.removeAttribute('src');
         audio.load();
         this.scoped(playerToken).setBuffered(0);
@@ -289,6 +318,7 @@ export class SongPlayer extends ScopedAntiHookComponent {
                 onLoadedMetadata={this.onDuration}
                 onDurationChange={this.onDuration}
                 onProgress={this.onProgress}
+                onSuspend={this.onSuspend}
                 onError={this.onError}
             />
         );
@@ -352,9 +382,8 @@ export class SongPlayer extends ScopedAntiHookComponent {
     /** Renders the player. */
     public override render() {
         const {locale} = this.useCarburetor(this.scoped(localeToken));
-        const {playing, loading, current, duration, buffered, volume, fileShare, fileKnown} = this.useCarburetor(
-            this.scoped(playerToken),
-        );
+        const view = this.useCarburetor(this.scoped(playerToken));
+        const {playing, loading} = view;
         const labels = DICTIONARIES[locale].player;
         const icon = loading ? LOADING_ICON : playing ? PAUSE_ICON : PLAY_ICON;
         return (
@@ -369,8 +398,8 @@ export class SongPlayer extends ScopedAntiHookComponent {
                 >
                     {icon}
                 </button>
-                {this.renderBody(labels, {playing, loading, current, duration, buffered, volume, fileShare, fileKnown})}
-                {this.renderVolume(labels, volume)}
+                {this.renderBody(labels, view)}
+                {this.renderVolume(labels, view.volume)}
             </section>
         );
     }

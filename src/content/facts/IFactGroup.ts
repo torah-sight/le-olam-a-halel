@@ -1,3 +1,5 @@
+import type {TFactText} from '@/content/facts/TFactText';
+
 /** How firmly a fact stands: a property of the text, or a numeric coincidence of some weight. */
 export type TFactStrength = 'fact' | 'strong' | 'match' | 'weak' | 'context';
 
@@ -7,8 +9,8 @@ export interface IFact {
     readonly id: number;
     /** Short heading. */
     readonly title: string;
-    /** Explanation. */
-    readonly text: string;
+    /** Explanation: a paragraph, or paragraphs and lists. */
+    readonly text: TFactText;
     /** How firmly it stands. */
     readonly strength: TFactStrength;
     /** Where a tradition or a verse says it, if anywhere. */
