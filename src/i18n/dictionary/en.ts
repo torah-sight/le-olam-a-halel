@@ -80,5 +80,14 @@ export const en: IDictionary = {
         heartAlt: 'A heart with the glowing letters “Do not covet”',
         heartCaption: {title: 'You shall not covet', translit: 'Lo Tachmod'},
     },
+    heart: {
+        title: 'The Torah on the heart',
+        lead: 'Again and again the Tanakh says the Torah is written on the heart — where desire lives.',
+    },
     footer: 'Le-olam rachamav al kulam — forever His mercy is upon all.',
+    legal: {
+        text: 'The text of the piyut may be published with a link to this site',
+        code: 'Code',
+        terms: 'Terms',
+    },
 };

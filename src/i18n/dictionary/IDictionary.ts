@@ -134,6 +134,22 @@ export interface IDictionary {
             readonly translit: string;
         } | null;
     };
+    /** The verses about the Torah on the heart, under the picture. */
+    readonly heart: {
+        /** Heading. */
+        readonly title: string;
+        /** One line under the heading. */
+        readonly lead: string;
+    };
     /** Footer note. */
     readonly footer: string;
+    /** The licence line of the footer. */
+    readonly legal: {
+        /** What may be done with the text of the piyut; followed by the licence link. */
+        readonly text: string;
+        /** Label before the licence of the code. */
+        readonly code: string;
+        /** Link to the full terms. */
+        readonly terms: string;
+    };
 }

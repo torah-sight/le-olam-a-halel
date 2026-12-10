@@ -1,5 +1,6 @@
 import {ScopedAntiHookComponent} from '@react-carburetor/core';
 import type {JSX} from 'react';
+import {HeartVerses} from '@/components/piyut/heart/HeartVerses';
 import {CHANNEL} from '@/content/channel/CHANNEL';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import type {IDictionary} from '@/i18n/dictionary/IDictionary';
@@ -71,6 +72,7 @@ export class ChannelInvite extends ScopedAntiHookComponent {
                     decoding="async"
                 />
                 {renderCaption(labels.heartCaption)}
+                <HeartVerses />
                 {renderCard(labels)}
             </section>
         );

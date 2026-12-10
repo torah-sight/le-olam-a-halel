@@ -75,6 +75,30 @@ describe('prerendered pages', () => {
         expect(by('he')).not.toContain('heart-caption');
     });
 
+    it('say in the footer of every page that the text may be published with a link to the site', () => {
+        for (const page of pages) {
+            expect(page.html).toContain('class="footer-legal"');
+            expect(page.html).toContain(`© 2026 PHPCraftdream`);
+            expect(page.html).toContain(DICTIONARIES[page.locale].legal.text);
+            expect(page.html).toContain('href="https://creativecommons.org/licenses/by/4.0/"');
+            expect(page.html).toContain('>CC BY 4.0</a>');
+            expect(page.html).toContain('>GPL-3.0</a>');
+        }
+    });
+
+    it('list the verses about the Torah on the heart under the picture, glossed except in Hebrew', () => {
+        for (const page of pages) {
+            expect(count(page.html, /class="heart-verse"/g)).toBe(11);
+            expect(page.html).toContain(DICTIONARIES[page.locale].heart.title);
+            expect(page.html.indexOf('channel-heart')).toBeLessThan(page.html.indexOf('heart-verses'));
+            expect(page.html.indexOf('heart-verses')).toBeLessThan(page.html.indexOf('channel-card'));
+        }
+        const by = (locale: string): string => pages.find((page) => page.locale === locale)?.html ?? '';
+        expect(count(by('ru'), /class="heart-verse-translation"/g)).toBe(11);
+        expect(by('he')).not.toContain('heart-verse-translation');
+        expect(count(by('he'), /class="echo-hit"/g)).toBeGreaterThanOrEqual(9 + 11);
+    });
+
     it('put a player in the header that is ready to be pressed', () => {
         for (const page of pages) {
             expect(page.html).toContain('class="play-button"');

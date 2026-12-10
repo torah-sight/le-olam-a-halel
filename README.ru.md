@@ -70,7 +70,7 @@ root-docs        исходники этого README для polydoc
 Код — свободное программное обеспечение по [GNU General Public License](LICENSE) версии 3 или, на ваш выбор,
 любой более поздней (`GPL-3.0-or-later`).
 
-Текст пиюта с транслитерацией и переводами, запись песни и картинки в эту лицензию **не входят**:
-все права защищены, см. [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
-Форк должен принести свои текст, запись и картинки. Шрифты и прочие сторонние материалы:
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Текст пиюта с транслитерацией и переводами — по [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ru):
+публикуйте свободно, со ссылкой на <https://torah-sight.github.io/le-olam-a-halel/> рядом с текстом.
+Запись песни и картинки: все права защищены. Подробно: [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+Шрифты и прочие сторонние материалы: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

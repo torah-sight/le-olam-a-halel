@@ -204,6 +204,15 @@
 @utility type-lines {
   @apply list-disc;
 }
+@utility shape-verses {
+  @apply mt-4 mb-6 w-full max-w-2xl;
+}
+@utility type-link {
+  @apply underline underline-offset-2;
+}
+@utility shape-legal {
+  @apply mt-2;
+}
 @utility type-centered {
   @apply text-center;
 }
@@ -518,6 +527,39 @@
   }
   .channel-block {
     @apply layout-channel-block tone-neutral-plain;
+  }
+  .heart-verses {
+    @apply shape-verses layout-stack-tight tone-neutral-plain;
+  }
+  .heart-verses-title {
+    @apply type-title-small type-centered tone-neutral-plain;
+  }
+  .heart-verses-lead {
+    @apply type-small type-centered tone-neutral-subtle;
+  }
+  .heart-verse-list {
+    @apply layout-stack-tight tone-neutral-plain;
+  }
+  .heart-verse {
+    @apply shape-line layout-stack-tight tone-neutral-outline;
+  }
+  .heart-verse-reference {
+    @apply type-small tone-neutral-subtle;
+  }
+  .heart-verse-hebrew {
+    @apply type-hebrew-verse tone-neutral-plain;
+  }
+  .heart-verse-translit {
+    @apply type-translit tone-neutral-subtle;
+  }
+  .heart-verse-translation {
+    @apply type-body tone-neutral-plain;
+  }
+  .footer-legal {
+    @apply shape-legal type-caption tone-neutral-subtle;
+  }
+  .footer-link {
+    @apply type-link focus-ring tone-neutral-subtle;
   }
   .heart-caption {
     @apply layout-caption type-centered tone-neutral-plain;

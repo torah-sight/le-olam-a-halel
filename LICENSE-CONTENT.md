@@ -1,77 +1,77 @@
-# Content: all rights reserved
+# Content licences
 
-Copyright © 2026 PHPCraftdream. All rights reserved.
+Copyright © 2026 PHPCraftdream.
 
 The **code** of this repository is free software under the GNU General Public License, version 3 or
-(at your option) any later version; see [`LICENSE`](LICENSE). The works listed below are **not** part of
-that licence and are **not** licensed to you.
+(at your option) any later version; see [`LICENSE`](LICENSE). The content below has its own terms.
 
-## Reserved works
+## The text of the piyut: CC BY 4.0, with a link to the site
 
-1. The text of the piyut «לְעוֹלָם אֲהַלֵּל»: the Hebrew, its title, its transliteration and its
-   translations into Russian and English.
-   Files: `src/content/piyut/PIYUT_HEBREW.ts`, `src/content/piyut/PIYUT_TITLE_HEBREW.ts`,
-   `src/content/piyut/glossRu.ts`, `src/content/piyut/glossEn.ts`.
-2. The recording of the song. Files: everything in `public/audio/`.
-3. The pictures. Files: everything in `public/images/`.
+The text of the piyut «לְעוֹלָם אֲהַלֵּל» — the Hebrew, its title, its transliteration and its translations
+into Russian and English — is licensed under the
+[Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+Files: `src/content/piyut/PIYUT_HEBREW.ts`, `src/content/piyut/PIYUT_TITLE_HEBREW.ts`,
+`src/content/piyut/glossRu.ts`, `src/content/piyut/glossEn.ts`.
 
-## What you may do
+You may copy, publish, translate and adapt it, also commercially, on one condition: **wherever the text is
+published, put next to it a link to the site** <https://torah-sight.github.io/le-olam-a-halel/> and the name
+of the author, PHPCraftdream, as this attribution:
 
-- View these works on the published site and in this repository, and use the viewing and forking features
-  of GitHub as GitHub's Terms of Service allow.
-- Quote short excerpts as the law allows, with a mention of the author.
+> «לְעוֹלָם אֲהַלֵּל» — PHPCraftdream, https://torah-sight.github.io/le-olam-a-halel/ (CC BY 4.0)
 
-## What you may not do without written permission
+On paper or in a recording, write or say the address. If you changed the text, say so.
 
-Copy, redistribute, publish, translate, adapt or otherwise use these works anywhere else, alone or as part
-of another work. A fork of this repository must replace them with its own material before it is published.
+## The recording and the pictures: all rights reserved
 
-To ask for permission, contact the copyright holder through <https://github.com/PHPCraftdream>.
+The recording of the song (everything in `public/audio/`) and the pictures (everything in `public/images/`)
+are not licensed to you. You may listen to and view them on the site and in this repository; copying,
+publishing or using them elsewhere needs written permission. Ask through <https://github.com/PHPCraftdream>.
 
 ## Everything else
 
 All other files are under the GPL (`LICENSE`): the code, the interface texts, the findings and their
 explanations (`src/content/facts`, `src/content/echoes`, `docs/`), the flags and the design system.
-Verses of the Tanakh quoted in the repository belong to the public domain; no rights are claimed on them.
+The verses of the Tanakh are not ours: their Hebrew text with nikud comes from Miqra According to the Masorah
+via Sefaria (CC BY-SA 4.0), see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 Fonts keep their own licences, see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 
 ---
 
-# Содержимое: все права защищены
+# Лицензии на содержимое
 
 Перевод для удобства; при расхождении верен английский текст.
 
-Авторские права © 2026 PHPCraftdream. Все права защищены.
+Авторские права © 2026 PHPCraftdream.
 
 **Код** этого репозитория свободен по лицензии GNU General Public License версии 3 или (на ваш выбор)
-любой более поздней, см. [`LICENSE`](LICENSE). Перечисленные ниже произведения в эту лицензию **не входят**
-и вам **не лицензируются**.
+любой более поздней, см. [`LICENSE`](LICENSE). У содержимого ниже свои условия.
 
-## Закрытые произведения
+## Текст пиюта: CC BY 4.0, со ссылкой на сайт
 
-1. Текст пиюта «לְעוֹלָם אֲהַלֵּל»: иврит, название, транслитерация и переводы на русский и английский.
-   Файлы: `src/content/piyut/PIYUT_HEBREW.ts`, `src/content/piyut/PIYUT_TITLE_HEBREW.ts`,
-   `src/content/piyut/glossRu.ts`, `src/content/piyut/glossEn.ts`.
-2. Запись песни. Файлы: всё в `public/audio/`.
-3. Картинки. Файлы: всё в `public/images/`.
+Текст пиюта «לְעוֹלָם אֲהַלֵּל» — иврит, название, транслитерация и переводы на русский и английский —
+распространяется по лицензии
+[Creative Commons «Атрибуция» 4.0 Международная (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ru).
+Файлы: `src/content/piyut/PIYUT_HEBREW.ts`, `src/content/piyut/PIYUT_TITLE_HEBREW.ts`,
+`src/content/piyut/glossRu.ts`, `src/content/piyut/glossEn.ts`.
 
-## Что можно
+Его можно копировать, публиковать, переводить и перерабатывать, в том числе в коммерческих целях, при одном
+условии: **везде, где публикуется текст, рядом с ним должна стоять ссылка на сайт**
+<https://torah-sight.github.io/le-olam-a-halel/> и имя автора, PHPCraftdream, вот так:
 
-- Смотреть эти произведения на опубликованном сайте и в этом репозитории и пользоваться просмотром и
-  форками на GitHub в пределах Условий использования GitHub.
-- Приводить короткие цитаты в пределах, допустимых законом, с указанием автора.
+> «לְעוֹלָם אֲהַלֵּל» — PHPCraftdream, https://torah-sight.github.io/le-olam-a-halel/ (CC BY 4.0)
 
-## Что нельзя без письменного разрешения
+На бумаге или в записи напишите или произнесите адрес. Если текст изменён, укажите это.
 
-Копировать, распространять, публиковать, переводить, перерабатывать и иным образом использовать эти
-произведения где-либо ещё, отдельно или в составе другого произведения. Форк репозитория перед
-публикацией должен заменить их собственным материалом.
+## Запись песни и картинки: все права защищены
 
-За разрешением обращайтесь к правообладателю через <https://github.com/PHPCraftdream>.
+Запись песни (всё в `public/audio/`) и картинки (всё в `public/images/`) вам не лицензируются. Слушать и
+смотреть их можно на сайте и в этом репозитории; копировать, публиковать и использовать в другом месте —
+только с письменного разрешения. Обращайтесь через <https://github.com/PHPCraftdream>.
 
 ## Всё остальное
 
 Все остальные файлы под GPL (`LICENSE`): код, тексты интерфейса, находки и их объяснения
-(`src/content/facts`, `src/content/echoes`, `docs/`), флаги и дизайн-система. Стихи Танаха, процитированные
-в репозитории, находятся в общественном достоянии; прав на них не заявляется. У шрифтов свои лицензии, см.
+(`src/content/facts`, `src/content/echoes`, `docs/`), флаги и дизайн-система. Стихи Танаха — не наши: их текст на иврите
+с огласовками взят из Miqra According to the Masorah через Сефарию (CC BY-SA 4.0), см.
+[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md). У шрифтов свои лицензии, см.
 [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).

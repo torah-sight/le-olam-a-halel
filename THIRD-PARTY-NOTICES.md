@@ -10,6 +10,11 @@ they are published with the site next to the font files.
 
 Both are installed from the `@fontsource-variable` packages.
 
+The Hebrew verses of the echoes of Tehillim and of the Torah on the heart come with their nikud from *Miqra According to the Masorah* (MAM), through
+[Sefaria](https://www.sefaria.org/), under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); cantillation is removed and the Name is
+written as ה׳.
+
 The other libraries that are built into the site are used under their own licences, all compatible
 with the GPL: React, React DOM and Scheduler (MIT); `@react-carburetor/core` (MIT or Apache-2.0).
 Build and check tools are not part of the published site.

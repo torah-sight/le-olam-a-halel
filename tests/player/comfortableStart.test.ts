@@ -182,6 +182,31 @@ describe('ComfortableStart', () => {
         expect(ready).not.toHaveBeenCalled();
     });
 
+    it('starts soon after the browser suspends the download by itself, as mobile Chrome does', () => {
+        const r = rig();
+        const ready = rs.fn();
+        new ComfortableStart(r.audio, ready);
+        r.set({duration: 188, buffered: 1.2, networkState: 1});
+        r.fire('suspend');
+        r.tick(500);
+        expect(ready).not.toHaveBeenCalled();
+        r.tick(600);
+        expect(ready).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps measuring when the download resumes after a suspend', () => {
+        const r = rig();
+        const ready = rs.fn();
+        new ComfortableStart(r.audio, ready);
+        r.set({duration: 188, buffered: 1.2, networkState: 2});
+        r.fire('suspend');
+        r.set({buffered: 2.4});
+        r.tick(1500);
+        r.set({buffered: 2.9});
+        r.tick(1500);
+        expect(ready).not.toHaveBeenCalled();
+    });
+
     it('checks again on every media event', () => {
         const r = rig();
         const ready = rs.fn();

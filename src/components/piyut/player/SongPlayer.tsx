@@ -185,7 +185,7 @@ export class SongPlayer extends ScopedAntiHookComponent {
         } else if (audio.currentSrc === '') {
             this.startLoading(audio, SONG_URL);
         } else if (audio.paused) {
-            void audio.play();
+            audio.play().catch(this.onPlayRefused);
         } else {
             audio.pause();
         }
@@ -212,7 +212,13 @@ export class SongPlayer extends ScopedAntiHookComponent {
     protected playWhenReady(): void {
         this.pendingStart = null;
         this.scoped(playerToken).setLoading(false);
-        void this.audio?.play();
+        this.audio?.play().catch(this.onPlayRefused);
+    }
+
+    /** The browser refused to start (autoplay rules): the next press starts it from its own gesture. */
+    @bind
+    protected onPlayRefused(): void {
+        this.scoped(playerToken).setPlaying(false);
     }
 
     /** Records that the song plays. */

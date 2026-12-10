@@ -70,7 +70,8 @@ Copyright © 2026 PHPCraftdream.
 The code is free software under the [GNU General Public License](LICENSE), version 3 or, at your option,
 any later version (`GPL-3.0-or-later`).
 
-The text of the piyut with its transliteration and translations, the recording of the song and the pictures
-are **not** part of that licence: all rights reserved, see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
-A fork must bring its own text, recording and pictures. Fonts and other third-party material:
+The text of the piyut with its transliteration and translations is under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): publish it freely, with a link to
+<https://torah-sight.github.io/le-olam-a-halel/> next to it. The recording of the song and the pictures:
+all rights reserved. Details: [LICENSE-CONTENT.md](LICENSE-CONTENT.md). Fonts and other third-party material:
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

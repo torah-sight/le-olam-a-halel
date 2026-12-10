@@ -28,8 +28,17 @@ const SUSPEND_MS = 1500;
 /** Audio needed ahead of the position to start while the browser holds the download, seconds. */
 const SUSPEND_AHEAD_SECONDS = 10;
 
+/**
+ * How long after a `suspend` event, with no new data, playback starts anyway, milliseconds. Mobile Chrome
+ * fetches only the start of the file until playback begins, so waiting longer would wait forever.
+ */
+const SUSPENDED_START_MS = 1000;
+
+/** Growth after a `suspend` that means the browser resumed the download, seconds of audio. */
+const RESUME_SECONDS = 0.5;
+
 /** Audio element events after which the estimate is refreshed. */
-const EVENTS = ['progress', 'loadedmetadata', 'canplaythrough', 'suspend'] as const;
+const EVENTS = ['progress', 'loadedmetadata', 'canplaythrough'] as const;
 
 /**
  * Starts playback while the file is still downloading, as soon as the rest of it will arrive before
@@ -58,6 +67,12 @@ export class ComfortableStart {
     /** Wall time of the last growth of the download, milliseconds. */
     private lastGrowthAt = 0;
 
+    /** Wall time of the browser's last `suspend`, milliseconds; 0 while it is downloading. */
+    private suspendedAt = 0;
+
+    /** Downloaded audio at that `suspend`, seconds. */
+    private bufferedAtSuspend = 0;
+
     /** Set once playback has been allowed or the wait cancelled. */
     private done = false;
 
@@ -73,6 +88,7 @@ export class ComfortableStart {
         for (const name of EVENTS) {
             audio.addEventListener(name, this.check);
         }
+        audio.addEventListener('suspend', this.suspended);
         this.timer = window.setInterval(this.check, CHECK_INTERVAL_MS);
     }
 
@@ -83,7 +99,16 @@ export class ComfortableStart {
         for (const name of EVENTS) {
             this.audio.removeEventListener(name, this.check);
         }
+        this.audio.removeEventListener('suspend', this.suspended);
         window.clearInterval(this.timer);
+    }
+
+    /** Notes that the browser stopped downloading by itself, and looks again. */
+    @bind
+    protected suspended(): void {
+        this.suspendedAt = performance.now();
+        this.bufferedAtSuspend = bufferedEnd(this.audio);
+        this.check();
     }
 
     /** Starts playback if the rest of the file will arrive in time. */
@@ -102,7 +127,11 @@ export class ComfortableStart {
             this.startedAt = now;
             this.bufferedAtStart = buffered;
         }
-        if (buffered >= duration - 0.25 || this.heldWithEnough(buffered, currentTime, now)) {
+        if (this.suspendedAt !== 0 && buffered > this.bufferedAtSuspend + RESUME_SECONDS) {
+            this.suspendedAt = 0;
+        }
+        const suspended = this.suspendedAt !== 0 && now - this.suspendedAt >= SUSPENDED_START_MS;
+        if (buffered >= duration - 0.25 || suspended || this.heldWithEnough(buffered, currentTime, now)) {
             this.ready();
             return;
         }

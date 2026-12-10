@@ -195,6 +195,29 @@ describe('first press', () => {
         expect(bar()).toBe('player-buffer-done');
     });
 
+    it('starts after the browser stops at the start of the file, as mobile Chrome does', async () => {
+        await press();
+        state.duration = 188;
+        state.buffered = 1.5;
+        state.networkState = 1;
+        await fire('loadedmetadata');
+        await fire('suspend');
+        await page.act(() => new Promise((resolve) => setTimeout(resolve, 1300)));
+        expect(play).toHaveBeenCalledTimes(1);
+    });
+
+    it('lets the next press start the song when the browser refused to start it', async () => {
+        play.mockImplementationOnce(() => Promise.reject(new Error('NotAllowedError')));
+        await press();
+        state.duration = 188;
+        state.buffered = 188;
+        await fire('progress');
+        await page.act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+        expect(button().getAttribute('aria-label')).toBe(LABELS.play);
+        await press();
+        expect(play).toHaveBeenCalledTimes(2);
+    });
+
     it('goes back to the beginning after a failed download, ready to try again', async () => {
         await press();
         await fire('error');

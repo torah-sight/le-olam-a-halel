@@ -4,6 +4,7 @@ import {SiteHeader} from '@/components/layout/SiteHeader';
 import {ChannelInvite} from '@/components/piyut/channel/ChannelInvite';
 import {CommandmentSection} from '@/components/piyut/commandment/CommandmentSection';
 import {EchoesSection} from '@/components/piyut/echoes/EchoesSection';
+import {LegalNotice} from '@/components/piyut/legal/LegalNotice';
 import {FactsSection} from '@/components/piyut/facts/FactsSection';
 import {PiyutHero} from '@/components/piyut/hero/PiyutHero';
 import {SongPlayer} from '@/components/piyut/player/SongPlayer';
@@ -28,7 +29,9 @@ export class App extends AntiHookComponent {
                     <FactsSection />
                     <ChannelInvite />
                 </main>
-                <SiteFooter />
+                <SiteFooter>
+                    <LegalNotice />
+                </SiteFooter>
                 <div className="player-dock-space" aria-hidden="true" />
             </div>
         );

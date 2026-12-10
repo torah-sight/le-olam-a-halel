@@ -70,7 +70,7 @@ root-docs        מקורות polydoc של README זה
 הקוד הוא תוכנה חופשית תחת [GNU General Public License](LICENSE) גרסה 3 או, לפי בחירתך,
 כל גרסה מאוחרת יותר (`GPL-3.0-or-later`).
 
-נוסח הפיוט עם התעתיק והתרגומים, הקלטת השיר והתמונות אינם חלק מהרישיון הזה:
-כל הזכויות שמורות, ראו [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
-מי שיוצר פורק חייב להביא נוסח, הקלטה ותמונות משלו. גופנים וחומרי צד שלישי:
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+נוסח הפיוט עם התעתיק והתרגומים מורשה תחת [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.he):
+מותר לפרסם אותו בחופשיות, עם קישור ל-<https://torah-sight.github.io/le-olam-a-halel/> לצד הטקסט.
+הקלטת השיר והתמונות: כל הזכויות שמורות. פרטים: [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+גופנים וחומרי צד שלישי: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
