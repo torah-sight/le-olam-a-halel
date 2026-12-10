@@ -7,6 +7,7 @@ import {renderPageTree} from '@/app/renderPageTree';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {LOCALE_INFO} from '@/i18n/locale/LOCALE_INFO';
 import {localeFromPath} from '@/i18n/locale/localeFromPath';
+import {registerServiceWorker} from '@/entry/registerServiceWorker';
 import {openFolderLinksAsIndex} from '@/routing/openFolderLinksAsIndex';
 
 /** Hydrates a prerendered page, or renders from scratch in the dev server. */
@@ -31,3 +32,4 @@ function mount(): void {
 }
 
 mount();
+registerServiceWorker();

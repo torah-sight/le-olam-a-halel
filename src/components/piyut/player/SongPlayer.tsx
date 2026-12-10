@@ -1,11 +1,16 @@
 import {ScopedAntiHookComponent, bind} from '@react-carburetor/core';
 import type {ChangeEvent, JSX, SyntheticEvent} from 'react';
+import {bufferedEnd} from '@/components/piyut/player/bufferedEnd';
+import {ComfortableStart} from '@/components/piyut/player/ComfortableStart';
 import {formatTime} from '@/components/piyut/player/formatTime';
+import {positionToVolume} from '@/components/piyut/player/positionToVolume';
+import {watchFileShare} from '@/components/piyut/player/watchFileShare';
 import {SONG_FILE} from '@/content/song/SONG_FILE';
 import type {IDictionary} from '@/i18n/dictionary/IDictionary';
 import {DICTIONARIES} from '@/i18n/dictionary/DICTIONARIES';
 import {fromSiteRoot} from '@/routing/fromSiteRoot';
 import {localeToken} from '@/stores/locale/localeToken';
+import type {IPlayerState} from '@/stores/player/IPlayerState';
 import {playerToken} from '@/stores/player/playerToken';
 
 /** Play triangle. */
@@ -23,16 +28,81 @@ const PAUSE_ICON = (
     </svg>
 );
 
+/** Spinning arc shown while the file loads before playback. */
+const LOADING_ICON = (
+    <svg className="player-spinner" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none">
+        <path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+);
+
+/** Speaker drawn next to the volume slider. */
+const VOLUME_ICON = (
+    <svg className="player-volume-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+        <path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Zm11.2-1.4a1 1 0 0 0-1.4 1.4 3.8 3.8 0 0 1 0 5 1 1 0 1 0 1.4 1.4 5.8 5.8 0 0 0 0-7.8Z" />
+    </svg>
+);
+
 /** Where the recording is served from, or null while there is none. */
 const SONG_URL = SONG_FILE === null ? null : fromSiteRoot(SONG_FILE);
 
+/** The values the player renders from. */
+type TPlayerView = Pick<
+    IPlayerState,
+    'playing' | 'loading' | 'current' | 'duration' | 'buffered' | 'volume' | 'fileShare' | 'fileKnown'
+>;
+
 /**
- * The song player, compact enough for the header: a round play button, a seek bar and the time.
- * Until the recording is added (see `SONG_FILE`) it shows "soon" with its controls disabled.
+ * How much of the file is downloaded, 0–1: the service worker's count when there is one, otherwise
+ * what the audio element has buffered.
+ *
+ * @param view - player state
+ */
+function downloadShare(view: TPlayerView): number {
+    if (view.fileKnown) {
+        return view.fileShare;
+    }
+    return view.duration > 0 ? Math.min(1, view.buffered / view.duration) : 0;
+}
+
+/**
+ * The time, the loading share, or "soon" without a recording.
+ *
+ * @param labels - player strings
+ * @param view - player state
+ */
+function timeLabel(labels: IDictionary['player'], view: TPlayerView): string {
+    if (SONG_URL === null) {
+        return labels.soon;
+    }
+    if (view.loading) {
+        return `${labels.loading} ${Math.round(downloadShare(view) * 100)}%`;
+    }
+    return view.duration > 0 ? `${formatTime(view.current)} / ${formatTime(view.duration)}` : formatTime(0);
+}
+
+/**
+ * Whether the file is still downloading: from the first press until all of it is in.
+ *
+ * @param view - player state
+ */
+function isDownloading(view: TPlayerView): boolean {
+    if (view.fileKnown) {
+        return view.fileShare < 1;
+    }
+    return view.loading || (view.duration > 0 && view.buffered < view.duration - 0.25);
+}
+
+/**
+ * The song player, compact enough for the header: a round play button, a seek bar with the download
+ * bar under it, and the time. Nothing is downloaded until the first press; playback then starts as soon
+ * as the rest of the file will arrive in time, and the song repeats until it is stopped.
  */
 export class SongPlayer extends ScopedAntiHookComponent {
     /** The `<audio>` element, once mounted. */
     private audio: HTMLAudioElement | null = null;
+
+    /** The pending start while the file loads, if any. */
+    private pendingStart: ComfortableStart | null = null;
 
     /**
      * Keeps the `<audio>` element for the controls.
@@ -44,18 +114,81 @@ export class SongPlayer extends ScopedAntiHookComponent {
         this.audio = element;
     }
 
-    /** Starts or pauses the song. */
+    /** Registers the cleanup that drops a pending start when the player unmounts. */
+    protected override useEffects(): void {
+        this.useEffect('pendingStart', this.cancelOnUnmount, []);
+        this.useEffect('fileShare', this.followFile, []);
+    }
+
+    /** Starts following the download share reported by the service worker; returns the cleanup. */
+    @bind
+    protected followFile(): () => void {
+        return watchFileShare(SONG_URL ?? '', this.recordFileShare);
+    }
+
+    /**
+     * Records the downloaded share of the file.
+     *
+     * @param share - share 0–1, or null when unknown
+     */
+    @bind
+    protected recordFileShare(share: number | null): void {
+        this.scoped(playerToken).setFileShare(share);
+    }
+
+    /** Returns the cleanup for {@link useEffects}. */
+    @bind
+    protected cancelOnUnmount(): () => void {
+        return this.cancelPendingStart;
+    }
+
+    /** Drops a pending start, if any. */
+    @bind
+    protected cancelPendingStart(): void {
+        this.pendingStart?.cancel();
+        this.pendingStart = null;
+        this.scoped(playerToken).setLoading(false);
+    }
+
+    /** First press downloads the file; later presses play or pause; a press while loading cancels. */
     @bind
     protected togglePlay(): void {
         const {audio} = this;
-        if (audio === null) {
+        if (audio === null || SONG_URL === null) {
             return;
         }
-        if (audio.paused) {
+        if (this.pendingStart !== null) {
+            this.cancelPendingStart();
+        } else if (audio.currentSrc === '') {
+            this.startLoading(audio, SONG_URL);
+        } else if (audio.paused) {
             void audio.play();
         } else {
             audio.pause();
         }
+    }
+
+    /**
+     * Sets the source for the first time and waits for a comfortable moment to start.
+     *
+     * @param audio - the audio element
+     * @param url - the recording
+     */
+    protected startLoading(audio: HTMLAudioElement, url: string): void {
+        // The user asked for the song: let the browser buffer eagerly.
+        audio.preload = 'auto';
+        // Setting the source starts the load; an extra load() would restart the request.
+        audio.src = url;
+        this.scoped(playerToken).setLoading(true);
+        this.pendingStart = new ComfortableStart(audio, this.playWhenReady);
+    }
+
+    /** Starts playback once enough is downloaded. */
+    @bind
+    protected playWhenReady(): void {
+        this.pendingStart = null;
+        this.scoped(playerToken).setLoading(false);
+        void this.audio?.play();
     }
 
     /** Records that the song plays. */
@@ -83,11 +216,49 @@ export class SongPlayer extends ScopedAntiHookComponent {
     /**
      * Records the length once known.
      *
-     * @param event - metadata load of the audio element
+     * @param event - metadata or length change of the audio element
      */
     @bind
-    protected onLoadedMetadata(event: SyntheticEvent<HTMLAudioElement>): void {
+    protected onDuration(event: SyntheticEvent<HTMLAudioElement>): void {
         this.scoped(playerToken).setDuration(event.currentTarget.duration);
+    }
+
+    /**
+     * Records how much is downloaded.
+     *
+     * @param event - download progress of the audio element
+     */
+    @bind
+    protected onProgress(event: SyntheticEvent<HTMLAudioElement>): void {
+        this.scoped(playerToken).setBuffered(bufferedEnd(event.currentTarget));
+    }
+
+    /**
+     * Drops a failed download, so the spinner stops and the next press tries again.
+     *
+     * @param event - error of the audio element
+     */
+    @bind
+    protected onError(event: SyntheticEvent<HTMLAudioElement>): void {
+        const audio = event.currentTarget;
+        this.cancelPendingStart();
+        audio.removeAttribute('src');
+        audio.load();
+        this.scoped(playerToken).setBuffered(0);
+    }
+
+    /**
+     * Sets the volume from the slider; the position maps to the volume on a decibel scale.
+     *
+     * @param event - slider change
+     */
+    @bind
+    protected onVolume(event: ChangeEvent<HTMLInputElement>): void {
+        const position = Number(event.currentTarget.value);
+        if (this.audio !== null) {
+            this.audio.volume = positionToVolume(position);
+        }
+        this.scoped(playerToken).setVolume(position);
     }
 
     /**
@@ -102,7 +273,7 @@ export class SongPlayer extends ScopedAntiHookComponent {
         }
     }
 
-    /** Renders the hidden audio element when there is a recording. */
+    /** Renders the audio element: no source until the first press, repeating playback. */
     protected renderAudio(): JSX.Element | null {
         if (SONG_URL === null) {
             return null;
@@ -110,42 +281,70 @@ export class SongPlayer extends ScopedAntiHookComponent {
         return (
             <audio
                 ref={this.attachAudio}
-                src={SONG_URL}
-                preload="metadata"
+                preload="none"
+                loop
                 onPlay={this.onPlay}
                 onPause={this.onPause}
-                onEnded={this.onPause}
                 onTimeUpdate={this.onTimeUpdate}
-                onLoadedMetadata={this.onLoadedMetadata}
+                onLoadedMetadata={this.onDuration}
+                onDurationChange={this.onDuration}
+                onProgress={this.onProgress}
+                onError={this.onError}
             />
         );
     }
 
     /**
-     * Renders the seek bar and time.
+     * Renders the seek bar, the download bar and the time.
      *
      * @param labels - player strings
-     * @param current - position, seconds
-     * @param duration - length, seconds
+     * @param view - player state
      */
-    protected renderBody(labels: IDictionary['player'], current: number, duration: number): JSX.Element {
-        const ready = SONG_URL !== null;
+    protected renderBody(labels: IDictionary['player'], view: TPlayerView): JSX.Element {
+        const share = downloadShare(view) * 100;
         return (
             <div className="player-body">
+                <div className="player-track">
+                    <input
+                        type="range"
+                        className="player-seek"
+                        min={0}
+                        max={view.duration}
+                        step={0.1}
+                        value={view.current}
+                        disabled={view.duration <= 0}
+                        aria-label={labels.seek}
+                        onChange={this.onSeek}
+                    />
+                    <div className={isDownloading(view) ? 'player-buffer' : 'player-buffer-done'} aria-hidden="true">
+                        <div className="player-buffer-fill" style={{width: `${share}%`}} />
+                    </div>
+                </div>
+                <p className="player-time">{timeLabel(labels, view)}</p>
+            </div>
+        );
+    }
+
+    /**
+     * Renders the volume slider, shown from small tablets up; phones use their own volume keys.
+     *
+     * @param labels - player strings
+     * @param volume - slider position, 0–1
+     */
+    protected renderVolume(labels: IDictionary['player'], volume: number): JSX.Element {
+        return (
+            <div className="player-volume">
+                {VOLUME_ICON}
                 <input
                     type="range"
-                    className="player-seek"
+                    className="player-volume-seek"
                     min={0}
-                    max={duration}
-                    step={0.1}
-                    value={current}
-                    disabled={!ready}
-                    aria-label={labels.seek}
-                    onChange={this.onSeek}
+                    max={1}
+                    step={0.01}
+                    value={volume}
+                    aria-label={labels.volume}
+                    onChange={this.onVolume}
                 />
-                <p className="player-time">
-                    {ready ? `${formatTime(current)} / ${formatTime(duration)}` : labels.soon}
-                </p>
             </div>
         );
     }
@@ -153,21 +352,25 @@ export class SongPlayer extends ScopedAntiHookComponent {
     /** Renders the player. */
     public override render() {
         const {locale} = this.useCarburetor(this.scoped(localeToken));
-        const {playing, current, duration} = this.useCarburetor(this.scoped(playerToken));
+        const {playing, loading, current, duration, buffered, volume, fileShare, fileKnown} = this.useCarburetor(
+            this.scoped(playerToken),
+        );
         const labels = DICTIONARIES[locale].player;
+        const icon = loading ? LOADING_ICON : playing ? PAUSE_ICON : PLAY_ICON;
         return (
             <section className="song-player" aria-label={labels.title}>
                 {this.renderAudio()}
                 <button
                     type="button"
                     className="play-button"
-                    aria-label={playing ? labels.pause : labels.play}
+                    aria-label={playing || loading ? labels.pause : labels.play}
                     disabled={SONG_URL === null}
                     onClick={this.togglePlay}
                 >
-                    {playing ? PAUSE_ICON : PLAY_ICON}
+                    {icon}
                 </button>
-                {this.renderBody(labels, current, duration)}
+                {this.renderBody(labels, {playing, loading, current, duration, buffered, volume, fileShare, fileKnown})}
+                {this.renderVolume(labels, volume)}
             </section>
         );
     }

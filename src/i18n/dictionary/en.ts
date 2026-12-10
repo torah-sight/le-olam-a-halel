@@ -26,6 +26,8 @@ export const en: IDictionary = {
         play: 'Play',
         pause: 'Pause',
         seek: 'Seek',
+        volume: 'Volume',
+        loading: 'Loading',
         soon: 'Recording soon',
     },
     text: {

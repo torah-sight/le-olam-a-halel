@@ -26,6 +26,8 @@ export const he: IDictionary = {
         play: 'האזנה',
         pause: 'השהיה',
         seek: 'מיקום בשיר',
+        volume: 'עוצמת קול',
+        loading: 'טעינה',
         soon: 'ההקלטה בקרוב',
     },
     text: {

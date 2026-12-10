@@ -8,7 +8,7 @@ import {localeToken} from '@/stores/locale/localeToken';
 
 /** Props of {@link SiteHeader}. */
 export interface ISiteHeaderProps {
-    /** Page-specific content between the site name and the controls, e.g. a player. */
+    /** Page-specific content centred on the page between the site name and the controls, e.g. a player. */
     readonly children?: ReactNode;
 }
 
@@ -26,7 +26,7 @@ export class SiteHeader extends ScopedAntiHookComponent<ISiteHeaderProps> {
                 <a className="site-brand" href={localePath(locale)} dir="auto">
                     {DICTIONARIES[locale].siteName}
                 </a>
-                {this.props.children}
+                <div className="header-slot">{this.props.children}</div>
                 <div className="header-controls">
                     <LanguageSwitcher />
                     <ThemeToggle />

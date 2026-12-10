@@ -1,34 +1,43 @@
 import {Carburetor} from '@react-carburetor/core';
 import type {IPlayerState} from '@/stores/player/IPlayerState';
 
+/** Fields of the player state that hold a number. */
+type TPlayerNumber = 'current' | 'duration' | 'buffered' | 'volume';
+
+/** Fields of the player state that hold a flag. */
+type TPlayerFlag = 'playing' | 'loading';
+
 /**
- * Records whether the song plays.
+ * Records a number.
  *
  * @param draft - store draft
- * @param playing - playing or not
+ * @param key - field to set
+ * @param value - new value
  */
-function assignPlaying(draft: IPlayerState, playing: boolean): void {
-    draft.playing = playing;
+function assignNumber(draft: IPlayerState, key: TPlayerNumber, value: number): void {
+    draft[key] = Number.isFinite(value) ? value : 0;
 }
 
 /**
- * Records the position.
+ * Records a flag.
  *
  * @param draft - store draft
- * @param current - position, seconds
+ * @param key - field to set
+ * @param value - new value
  */
-function assignCurrent(draft: IPlayerState, current: number): void {
-    draft.current = current;
+function assignFlag(draft: IPlayerState, key: TPlayerFlag, value: boolean): void {
+    draft[key] = value;
 }
 
 /**
- * Records the length.
+ * Records the downloaded share of the file, or forgets it.
  *
  * @param draft - store draft
- * @param duration - length, seconds
+ * @param share - share 0–1, or null when unknown
  */
-function assignDuration(draft: IPlayerState, duration: number): void {
-    draft.duration = duration;
+function assignFileShare(draft: IPlayerState, share: number | null): void {
+    draft.fileKnown = share !== null;
+    draft.fileShare = share !== null && Number.isFinite(share) ? Math.min(1, Math.max(0, share)) : 0;
 }
 
 /** Mirrors the `<audio>` element so the player UI renders from store data. */
@@ -39,7 +48,16 @@ export class PlayerCarburetor extends Carburetor<IPlayerState> {
      * @param playing - playing or not
      */
     public setPlaying(playing: boolean): void {
-        this.update(assignPlaying, playing);
+        this.update(assignFlag, 'playing', playing);
+    }
+
+    /**
+     * Records whether the file is loading before playback.
+     *
+     * @param loading - loading or not
+     */
+    public setLoading(loading: boolean): void {
+        this.update(assignFlag, 'loading', loading);
     }
 
     /**
@@ -48,7 +66,7 @@ export class PlayerCarburetor extends Carburetor<IPlayerState> {
      * @param current - position, seconds
      */
     public setCurrent(current: number): void {
-        this.update(assignCurrent, current);
+        this.update(assignNumber, 'current', current);
     }
 
     /**
@@ -57,6 +75,33 @@ export class PlayerCarburetor extends Carburetor<IPlayerState> {
      * @param duration - length, seconds
      */
     public setDuration(duration: number): void {
-        this.update(assignDuration, duration);
+        this.update(assignNumber, 'duration', duration);
+    }
+
+    /**
+     * Records how much of the file has downloaded.
+     *
+     * @param buffered - downloaded audio, seconds
+     */
+    public setBuffered(buffered: number): void {
+        this.update(assignNumber, 'buffered', buffered);
+    }
+
+    /**
+     * Records the volume slider position.
+     *
+     * @param volume - position, 0–1
+     */
+    public setVolume(volume: number): void {
+        this.update(assignNumber, 'volume', volume);
+    }
+
+    /**
+     * Records the downloaded share of the file reported by the service worker; null forgets it.
+     *
+     * @param share - share 0–1, or null
+     */
+    public setFileShare(share: number | null): void {
+        this.update(assignFileShare, share);
     }
 }

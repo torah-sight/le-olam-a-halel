@@ -1,10 +1,10 @@
-import {Carburetor, carburetorToken} from '@react-carburetor/core';
+import {carburetorToken} from '@react-carburetor/core';
 import {DEFAULT_LOCALE} from '@/i18n/locale/DEFAULT_LOCALE';
-import type {ILocaleState} from '@/stores/locale/ILocaleState';
+import {LocaleCarburetor} from '@/stores/locale/LocaleCarburetor';
 
 /** Creates a locale store on the default language; pages replace it via `createPageScope`. */
-function createLocaleStore(): Carburetor<ILocaleState> {
-    return new Carburetor<ILocaleState>({locale: DEFAULT_LOCALE});
+function createLocaleStore(): LocaleCarburetor {
+    return new LocaleCarburetor({locale: DEFAULT_LOCALE});
 }
 
 /** Scope token of the locale store. */

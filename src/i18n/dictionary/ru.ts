@@ -26,6 +26,8 @@ export const ru: IDictionary = {
         play: 'Слушать',
         pause: 'Пауза',
         seek: 'Перемотка',
+        volume: 'Громкость',
+        loading: 'Загрузка',
         soon: 'Запись скоро',
     },
     text: {

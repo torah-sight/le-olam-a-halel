@@ -1,6 +1,6 @@
-import {Carburetor, CarburetorScope} from '@react-carburetor/core';
+import {CarburetorScope} from '@react-carburetor/core';
 import type {TLocale} from '@/i18n/locale/TLocale';
-import type {ILocaleState} from '@/stores/locale/ILocaleState';
+import {LocaleCarburetor} from '@/stores/locale/LocaleCarburetor';
 import {localeToken} from '@/stores/locale/localeToken';
 
 /**
@@ -10,6 +10,6 @@ import {localeToken} from '@/stores/locale/localeToken';
  */
 export function createPageScope(locale: TLocale): CarburetorScope {
     const scope = new CarburetorScope();
-    scope.set(localeToken, new Carburetor<ILocaleState>({locale}));
+    scope.set(localeToken, new LocaleCarburetor({locale}));
     return scope;
 }

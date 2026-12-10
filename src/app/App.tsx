@@ -10,7 +10,7 @@ import {SongPlayer} from '@/components/piyut/player/SongPlayer';
 import {PiyutTextSection} from '@/components/piyut/text/PiyutTextSection';
 import {TriangleSection} from '@/components/piyut/triangle/TriangleSection';
 
-/** Page layout: header with the song player, the piyut sections, footer. */
+/** Page layout: header with the song player, the piyut sections, footer, room for the player dock. */
 export class App extends AntiHookComponent {
     /** Renders the page. */
     public override render() {
@@ -29,6 +29,7 @@ export class App extends AntiHookComponent {
                     <ChannelInvite />
                 </main>
                 <SiteFooter />
+                <div className="player-dock-space" aria-hidden="true" />
             </div>
         );
     }

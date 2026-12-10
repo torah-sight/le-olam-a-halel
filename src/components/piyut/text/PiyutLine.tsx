@@ -30,7 +30,7 @@ export class PiyutLine extends ScopedAntiHookComponent<IPiyutLineProps> {
         return (
             <li className="piyut-line">
                 <span className="line-number">{line + 1}</span>
-                <div className="line-body">
+                <div className={gloss === null ? 'line-body-solo' : 'line-body'}>
                     <p className={gloss === null ? 'line-hebrew-solo' : 'line-hebrew'} lang="he" dir="rtl">
                         {(PIYUT_MODEL.lines[line] ?? []).map(renderWord)}
                     </p>

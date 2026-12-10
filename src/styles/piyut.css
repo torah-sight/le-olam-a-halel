@@ -25,7 +25,37 @@
   @apply mx-auto max-w-2xl;
 }
 @utility shape-seek {
-  @apply w-full h-1.5;
+  @apply w-full h-3 lg:h-1.5;
+}
+@utility shape-volume {
+  @apply h-3 w-16 lg:h-1.5 lg:w-20;
+}
+@utility layout-volume {
+  @apply hidden items-center gap-2 sm:flex;
+}
+@utility shape-play {
+  @apply size-11 rounded-full lg:size-8;
+}
+@utility shape-dock-space {
+  @apply h-20;
+}
+@utility shape-buffer {
+  @apply h-0.5 w-full rounded-full;
+}
+@utility shape-buffer-fill {
+  @apply h-full rounded-full;
+}
+@utility motion-fade {
+  @apply transition-opacity duration-500;
+}
+@utility effect-hidden {
+  @apply opacity-0;
+}
+@utility effect-dock {
+  @apply shadow-lg backdrop-blur-md backdrop-saturate-150 lg:shadow-none;
+}
+@utility motion-spin {
+  @apply animate-spin;
 }
 @utility shape-line {
   @apply py-3 border-b;
@@ -105,20 +135,35 @@
 @utility layout-hero {
   @apply flex flex-col items-center gap-3;
 }
+/* Floating dock at the bottom on narrow screens, in the header centre on wide ones. */
 @utility layout-player {
-  @apply order-last flex basis-full items-center gap-3 sm:order-none sm:flex-1 sm:basis-auto;
+  @apply fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 lg:static;
 }
 @utility shape-player {
-  @apply sm:max-w-md;
+  @apply mx-auto max-w-md rounded-full border py-1.5 pl-1.5 pr-4 sm:max-w-lg lg:w-[28rem] lg:max-w-none lg:py-0.5 lg:pl-0.5 lg:pr-3 xl:w-[32rem];
+}
+@utility layout-narrow-only {
+  @apply lg:hidden;
 }
 @utility layout-player-body {
   @apply flex flex-1 items-center gap-3;
+}
+/* The seek bar is centred; the download bar hangs under it without taking room. */
+@utility layout-player-track {
+  @apply relative flex flex-1 items-center;
+}
+@utility layout-buffer {
+  @apply absolute inset-x-0 top-[calc(100%+0.3rem)] lg:top-[calc(100%+0.2rem)];
 }
 @utility layout-line {
   @apply grid grid-cols-[2rem_1fr] items-baseline gap-3;
 }
 @utility layout-line-body {
   @apply flex flex-col gap-2 md:flex-row-reverse md:items-baseline md:gap-10;
+}
+/* Hebrew only (the Hebrew page): the words fill the line and start at the right edge. */
+@utility layout-line-solo {
+  @apply flex flex-col;
 }
 @utility layout-half {
   @apply md:basis-1/2;
@@ -192,10 +237,13 @@
     @apply type-lead tone-neutral-subtle;
   }
   .song-player {
-    @apply shape-player layout-player tone-neutral-plain;
+    @apply shape-player layout-player effect-dock tone-surface-overlay;
+  }
+  .player-dock-space {
+    @apply shape-dock-space layout-narrow-only tone-neutral-plain;
   }
   .play-button {
-    @apply shape-icon layout-center layout-fixed focus-ring motion-press behavior-clickable tone-accent-solid;
+    @apply shape-play layout-center layout-fixed focus-ring motion-press behavior-clickable tone-accent-solid;
 
     &[disabled] {
       @apply tone-neutral-soft;
@@ -204,8 +252,32 @@
   .player-body {
     @apply layout-player-body tone-neutral-plain;
   }
+  .player-track {
+    @apply layout-player-track tone-neutral-plain;
+  }
+  .player-buffer {
+    @apply shape-buffer layout-buffer motion-fade tone-neutral-soft;
+  }
+  .player-buffer-done {
+    @apply shape-buffer layout-buffer motion-fade effect-hidden tone-neutral-soft;
+  }
+  .player-buffer-fill {
+    @apply shape-buffer-fill motion-colors tone-accent-solid;
+  }
+  .player-spinner {
+    @apply motion-spin tone-neutral-plain;
+  }
   .player-seek {
     @apply shape-seek behavior-clickable tone-accent-plain;
+  }
+  .player-volume {
+    @apply layout-volume tone-neutral-subtle;
+  }
+  .player-volume-icon {
+    @apply layout-fixed tone-neutral-subtle;
+  }
+  .player-volume-seek {
+    @apply shape-volume behavior-clickable tone-accent-plain;
   }
   .player-time {
     @apply type-time tone-neutral-subtle;
@@ -235,6 +307,9 @@
   }
   .line-body {
     @apply layout-line-body tone-neutral-plain;
+  }
+  .line-body-solo {
+    @apply layout-line-solo tone-neutral-plain;
   }
   .line-hebrew {
     @apply type-hebrew-line layout-words layout-half tone-neutral-plain;

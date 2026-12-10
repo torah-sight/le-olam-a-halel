@@ -41,6 +41,10 @@ export interface IDictionary {
         readonly pause: string;
         /** Seek slider label. */
         readonly seek: string;
+        /** Volume slider label. */
+        readonly volume: string;
+        /** Shown while the file loads before playback, followed by a percentage. */
+        readonly loading: string;
         /** Shown while there is no recording yet. */
         readonly soon: string;
     };

@@ -230,8 +230,20 @@
 @utility layout-page {
   @apply flex flex-col;
 }
-@utility layout-bar {
-  @apply flex flex-wrap items-center justify-between gap-3;
+@utility layout-header {
+  @apply flex items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr];
+}
+@utility layout-start {
+  @apply justify-self-start;
+}
+@utility layout-end {
+  @apply justify-self-end;
+}
+@utility layout-backdrop {
+  @apply before:absolute before:inset-0 before:-z-10;
+}
+@utility layout-slot {
+  @apply flex justify-center;
 }
 @utility layout-row {
   @apply flex items-center gap-1;
@@ -263,8 +275,9 @@
 @utility motion-press {
   @apply transition duration-150 active:scale-95;
 }
+/* Glass blurs on a ::before layer, so the bar is no containing block for its fixed children. */
 @utility effect-glass {
-  @apply backdrop-blur-md backdrop-saturate-150;
+  @apply before:backdrop-blur-md before:backdrop-saturate-150;
 }
 @utility effect-raised {
   @apply shadow-sm;
@@ -293,13 +306,16 @@
     @apply shape-screen layout-page tone-surface-page;
   }
   .site-header {
-    @apply shape-bar layout-bar layout-sticky effect-glass tone-surface-overlay;
+    @apply shape-bar layout-header layout-sticky layout-backdrop effect-glass tone-surface-overlay;
   }
   .site-brand {
-    @apply type-brand focus-ring tone-neutral-plain;
+    @apply type-brand layout-start focus-ring tone-neutral-plain;
+  }
+  .header-slot {
+    @apply layout-slot tone-neutral-plain;
   }
   .header-controls {
-    @apply layout-row tone-neutral-plain;
+    @apply layout-row layout-end tone-neutral-plain;
   }
   .locale-nav {
     @apply layout-row tone-neutral-plain;
