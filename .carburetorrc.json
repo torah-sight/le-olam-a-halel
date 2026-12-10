@@ -136,6 +136,10 @@
       "ghost": [
         "ink",
         "wash"
+      ],
+      "tint": [
+        "wash",
+        "edge"
       ]
     }
   }

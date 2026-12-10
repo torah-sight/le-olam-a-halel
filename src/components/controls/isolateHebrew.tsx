@@ -4,25 +4,31 @@ import type {ReactNode} from 'react';
 const HEBREW = `${String.fromCodePoint(0x0590)}-${String.fromCodePoint(0x05ff)}`;
 
 /**
- * A run of Hebrew: Hebrew characters, with spaces, maqafs and gershayim allowed between them,
- * so «לא תחמד» stays one run while «…», «…» stays two.
+ * A run of Hebrew (letters with spaces, maqafs and gershayim between them, so «לא תחמד» stays one run
+ * while «…», «…» stays two), or a numeric expression such as `465 = 15 · 31` or `42² + 172²`.
  */
-const HEBREW_RUN_RE = new RegExp(`[${HEBREW}](?:[${HEBREW}\\s"'.]*[${HEBREW}])?`, 'gu');
+const RUN_RE = new RegExp(
+    `(?<hebrew>[${HEBREW}](?:[${HEBREW}\\s"'.]*[${HEBREW}])?)|(?<math>\\d[\\d²]*(?:\\s*[=+·×−]\\s*\\d[\\d²]*)+)`,
+    'gu',
+);
 
 /**
- * Wraps every Hebrew run of a mixed-language text in `<bdi>`, so quoted Hebrew next to commas
- * and quotes keeps its own place instead of being reordered into one right-to-left run.
+ * Isolates the runs of a mixed-language text: Hebrew runs right-to-left, numeric expressions
+ * left-to-right. Quoted Hebrew next to commas keeps its own place, and `465 = 15 · 31` reads
+ * the same on the Hebrew page as everywhere else.
  *
- * @param text - text that may contain Hebrew
+ * @param text - text that may contain Hebrew and formulas
  */
 export function isolateHebrew(text: string): ReactNode[] {
     const parts: ReactNode[] = [];
     let last = 0;
-    for (const match of text.matchAll(HEBREW_RUN_RE)) {
+    for (const match of text.matchAll(RUN_RE)) {
         if (match.index > last) {
             parts.push(text.slice(last, match.index));
         }
-        parts.push(<bdi key={match.index} lang="he">{match[0]}</bdi>);
+        parts.push(match.groups?.['math'] === undefined
+            ? <bdi key={match.index} lang="he">{match[0]}</bdi>
+            : <bdi key={match.index} dir="ltr">{match[0]}</bdi>);
         last = match.index + match[0].length;
     }
     if (last < text.length) {

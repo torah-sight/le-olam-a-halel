@@ -10,14 +10,14 @@ export interface IFactCardProps {
     readonly fact: IFact;
 }
 
-/** One numbered finding with its strength badge. */
+/** One numbered finding with its strength badge; strong ones span the row in a warm tint. */
 export class FactCard extends ScopedAntiHookComponent<IFactCardProps> {
     /** Renders the card. */
     public override render() {
         const {locale} = this.useCarburetor(this.scoped(localeToken));
         const {fact} = this.props;
         return (
-            <article className="fact-card">
+            <article className={fact.strength === 'strong' ? 'fact-card-strong' : 'fact-card'}>
                 <div className="fact-head">
                     <span className="fact-number">{fact.id}</span>
                     <span className="fact-badge" data-strength={fact.strength}>

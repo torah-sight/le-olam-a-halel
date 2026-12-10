@@ -71,5 +71,10 @@ export const en: IDictionary = {
         },
         source: 'Source',
     },
+    channel: {
+        kicker: 'Songs on Telegram',
+        text: 'This piyut and other songs are published on our Telegram channel. Join us — new recordings arrive there first.',
+        open: 'Open in Telegram',
+    },
     footer: 'Le-olam rachamav al kulam — forever His mercy is upon all.',
 };

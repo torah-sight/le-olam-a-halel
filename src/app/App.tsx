@@ -1,6 +1,7 @@
 import {AntiHookComponent} from '@react-carburetor/core';
 import {SiteFooter} from '@/components/layout/SiteFooter';
 import {SiteHeader} from '@/components/layout/SiteHeader';
+import {ChannelInvite} from '@/components/piyut/channel/ChannelInvite';
 import {CommandmentSection} from '@/components/piyut/commandment/CommandmentSection';
 import {EchoesSection} from '@/components/piyut/echoes/EchoesSection';
 import {FactsSection} from '@/components/piyut/facts/FactsSection';
@@ -25,6 +26,7 @@ export class App extends AntiHookComponent {
                     <CommandmentSection />
                     <EchoesSection />
                     <FactsSection />
+                    <ChannelInvite />
                 </main>
                 <SiteFooter />
             </div>

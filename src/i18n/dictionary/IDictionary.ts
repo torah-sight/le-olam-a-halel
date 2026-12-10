@@ -112,6 +112,15 @@ export interface IDictionary {
         /** Label before a finding's source. */
         readonly source: string;
     };
+    /** Invitation to the Telegram channel. */
+    readonly channel: {
+        /** Small word above the channel name. */
+        readonly kicker: string;
+        /** Invitation text. */
+        readonly text: string;
+        /** Button label. */
+        readonly open: string;
+    };
     /** Footer note. */
     readonly footer: string;
 }

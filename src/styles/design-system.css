@@ -141,6 +141,9 @@
 @utility tone-accent-outline {
   @apply border-accent-edge text-accent-ink focus-visible:outline-accent-edge;
 }
+@utility tone-accent-tint {
+  @apply bg-accent-wash border-accent-edge focus-visible:outline-accent-edge;
+}
 @utility tone-accent-plain {
   @apply text-accent-ink accent-accent-ink focus-visible:outline-accent-edge;
 }
@@ -162,10 +165,10 @@
   @apply px-5 py-3 sm:px-8 border-b;
 }
 @utility shape-main {
-  @apply mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20;
+  @apply mx-auto w-full max-w-5xl px-5 py-8 sm:px-8 sm:py-12;
 }
 @utility shape-footer {
-  @apply px-5 py-10 sm:px-8 border-t;
+  @apply px-5 py-6 sm:px-8 border-t;
 }
 @utility behavior-anchor {
   @apply scroll-mt-24;
@@ -183,10 +186,10 @@
   @apply w-5 h-3.5 rounded-[3px] border;
 }
 @utility shape-card {
-  @apply p-6 rounded-2xl border sm:p-8;
+  @apply p-5 rounded-2xl border sm:p-6;
 }
 @utility shape-panel {
-  @apply p-5 rounded-xl border;
+  @apply p-4 rounded-xl border;
 }
 @utility type-brand {
   @apply text-base font-semibold tracking-tight no-underline;
@@ -237,13 +240,13 @@
   @apply flex flex-wrap items-center gap-2;
 }
 @utility layout-stack {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-4;
 }
 @utility layout-stack-tight {
   @apply flex flex-col gap-2;
 }
 @utility layout-sections {
-  @apply flex flex-col gap-24 sm:gap-32;
+  @apply flex flex-col gap-14 sm:gap-20;
 }
 @utility layout-center {
   @apply inline-flex items-center justify-center gap-2;

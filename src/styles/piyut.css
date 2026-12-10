@@ -28,25 +28,31 @@
   @apply w-full h-1.5;
 }
 @utility shape-line {
-  @apply py-5 border-b;
+  @apply py-3 border-b;
 }
 @utility shape-word {
   @apply px-1 rounded-md;
 }
 @utility shape-board {
-  @apply p-2 rounded-2xl border sm:p-4;
+  @apply p-2 rounded-2xl border sm:p-3;
 }
 @utility shape-fit {
   @apply mx-auto w-max;
 }
 @utility shape-cell {
-  @apply w-[1em] h-[1em];
+  @apply w-[1em] h-[0.95em];
 }
 @utility shape-frame {
   @apply rounded-[3px] border;
 }
 @utility shape-letter-button {
   @apply px-[2px] rounded;
+}
+@utility shape-channel-image {
+  @apply size-32 rounded-2xl sm:size-40;
+}
+@utility shape-button {
+  @apply mt-2 h-11 px-5 rounded-full;
 }
 @utility shape-number {
   @apply size-7 rounded-full;
@@ -63,14 +69,14 @@
 @utility type-hero-subtitle {
   @apply text-lg italic;
 }
+@utility type-center-narrow {
+  @apply text-center sm:text-start;
+}
 @utility type-center {
   @apply text-center;
 }
 @utility type-title-small {
   @apply text-lg font-semibold;
-}
-@utility type-card-title {
-  @apply text-base font-semibold;
 }
 @utility type-time {
   @apply text-xs tabular-nums whitespace-nowrap;
@@ -97,7 +103,7 @@
   @apply text-sm italic;
 }
 @utility layout-hero {
-  @apply flex flex-col items-center gap-4;
+  @apply flex flex-col items-center gap-3;
 }
 @utility layout-player {
   @apply order-last flex basis-full items-center gap-3 sm:order-none sm:flex-1 sm:basis-auto;
@@ -124,7 +130,7 @@
   @apply overflow-x-auto;
 }
 @utility layout-triangle {
-  @apply flex flex-col items-center gap-[2px];
+  @apply flex flex-col items-center;
 }
 @utility layout-triangle-row {
   @apply flex justify-center gap-[2px];
@@ -140,6 +146,15 @@
 }
 @utility layout-clip {
   @apply inline-flex overflow-hidden;
+}
+@utility layout-channel {
+  @apply flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-8;
+}
+@utility layout-channel-body {
+  @apply flex flex-col items-center gap-2 sm:items-start;
+}
+@utility layout-span-full {
+  @apply md:col-span-2;
 }
 @utility layout-inline {
   @apply inline-flex;
@@ -385,13 +400,34 @@
     @apply type-hebrew-quote tone-neutral-plain;
   }
   .echo-translation {
-    @apply type-small tone-neutral-subtle;
+    @apply type-body tone-neutral-subtle;
   }
   .echo-reference {
     @apply type-caption tone-neutral-subtle;
   }
   .fact-source {
-    @apply type-caption tone-neutral-subtle;
+    @apply type-small tone-neutral-subtle;
+  }
+  .channel-card {
+    @apply shape-card layout-channel effect-raised tone-surface-raised;
+  }
+  .channel-image {
+    @apply shape-channel-image layout-fixed tone-neutral-plain;
+  }
+  .channel-body {
+    @apply layout-channel-body type-center-narrow tone-neutral-plain;
+  }
+  .channel-kicker {
+    @apply type-kicker tone-accent-plain;
+  }
+  .channel-name {
+    @apply type-section-title tone-neutral-plain;
+  }
+  .channel-text {
+    @apply type-lead tone-neutral-subtle;
+  }
+  .channel-link {
+    @apply shape-button type-chip layout-center focus-ring motion-press behavior-clickable tone-accent-solid;
   }
   .fact-group {
     @apply layout-stack-tight tone-neutral-plain;
@@ -404,6 +440,9 @@
   }
   .fact-card {
     @apply shape-panel layout-stack-tight tone-surface-raised;
+  }
+  .fact-card-strong {
+    @apply shape-panel layout-stack-tight layout-span-full tone-accent-tint;
   }
   .fact-head {
     @apply layout-spread tone-neutral-plain;
@@ -427,9 +466,9 @@
     }
   }
   .fact-title {
-    @apply type-card-title tone-neutral-plain;
+    @apply type-title-small tone-neutral-plain;
   }
   .fact-text {
-    @apply type-small tone-neutral-subtle;
+    @apply type-body tone-neutral-plain;
   }
 }
